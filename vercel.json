@@ -1,9 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/leo", "destination": "/leo/", "permanent": false }
+    {
+      "source": "/leo",
+      "destination": "/leo/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/leo/:path*", "destination": "https://enrichify-leo.vercel.app/leo/:path*" }
+    {
+      "source": "/leo/",
+      "destination": "https://enrichify-leo.vercel.app/leo/index.html"
+    },
+    {
+      "source": "/leo/:path*",
+      "destination": "https://enrichify-leo.vercel.app/leo/:path*"
+    }
   ]
 }
