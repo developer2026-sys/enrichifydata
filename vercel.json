@@ -18,6 +18,10 @@
       "destination": "/churches.html"
     },
     {
+      "source": "/waitlist",
+      "destination": "/waitlist.html"
+    },
+    {
       "source": "/operations",
       "destination": "/operations.html"
     },
