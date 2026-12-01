@@ -18,8 +18,12 @@
       "destination": "/churches.html"
     },
     {
+      "source": "/legal",
+      "destination": "/legal/index.html"
+    },
+    {
       "source": "/legal/:doc",
-      "destination": "/legal.html"
+      "destination": "/legal/:doc.html"
     },
     {
       "source": "/waitlist",

@@ -1,0 +1,68 @@
+# LEO Data Processing Addendum
+
+Effective date: December 1, 2026.
+
+This Data Processing Addendum ("DPA") is part of the LEO Terms of Service between EnrichifyData LLC ("Enrichify") and the Customer, and applies when Enrichify processes personal information on the Customer's behalf. If this DPA conflicts with the Terms on data protection, this DPA controls.
+
+## 1. Roles
+
+The Customer decides which accounts, channels, repositories, and ticket groups to connect and why, and acts as the business or controller. Enrichify processes that data only on the Customer's documented instructions, as a service provider or processor. The Terms, the Customer's settings, and this DPA are the Customer's instructions.
+
+## 2. Processing details
+
+| Item | Detail |
+| --- | --- |
+| Subject matter | Providing the LEO Service: community signals and LEO Operations |
+| Duration | The subscription term, plus the deletion period in section 9 |
+| Data subjects | Customer users; briefing recipients; people who comment on the Customer's public pages; the Customer's employees and contractors who post in selected work tools |
+| Personal information processed | User names and work emails; access tokens; public comment text and work message text, read transiently and not stored; timestamps; team or channel names |
+| Personal information stored | User names and work emails; encrypted tokens; anonymous signals and timing records with no author identity or text |
+| Purpose | Producing aggregated signals, findings, alerts, and briefings for the Customer |
+
+## 3. Enrichify commitments
+
+Enrichify will: (a) process personal information only to provide the Service and as instructed; (b) not sell or share it, or use it for targeted advertising or outside the direct business relationship; (c) not combine it with data from other customers or sources except to create de-identified aggregates; (d) not attempt to re-identify de-identified data; (e) ensure staff with access are bound by confidentiality; (f) notify the Customer if it believes an instruction violates law or it can no longer meet its obligations; and (g) help the Customer respond to data subject requests and regulator inquiries, considering the nature of the processing.
+
+## 4. Customer duties
+
+The Customer will:
+
+1. Connect only accounts and tools it owns or is authorized to connect, and have a lawful basis for the processing.
+2. **Give any notice required by law to employees and contractors** before connecting workplace tools to LEO Operations, including state electronic monitoring notice laws, and comply with labor and employment law. Enrichify will provide a template notice on request.
+3. Select only channels and groups used for work, and not connect channels intended for personal, health, or union-related discussion.
+4. Use LEO results only at team level, and not to discipline, rank, or make employment decisions about an individual based on LEO output.
+5. Keep its user credentials secure and its user list current.
+
+## 5. Sub-processors
+
+The Customer authorizes these sub-processors: Vercel Inc. (hosting), MongoDB, Inc. (database), Resend (email delivery), and Anthropic, PBC (AI classification of public social comment text; not used for LEO Operations data). Enrichify will bind each sub-processor to data protection terms at least as protective as this DPA, remain responsible for their performance, and give at least 30 days' notice by email or in-product before adding or replacing a sub-processor. The Customer may object on reasonable data protection grounds; if the parties cannot resolve it, the Customer may terminate the affected service and receive a pro-rated refund.
+
+## 6. Security measures
+
+Enrichify maintains administrative, technical, and physical safeguards appropriate to the risk, including:
+
+- Encryption in transit (TLS) and encryption of access tokens at rest (AES-256-GCM)
+- Hashed passwords and salted one-way hashing of platform item IDs
+- Data minimization by design: no storage of comment or message text, author identity, direct messages, or private channels
+- Team-level reporting with a minimum group size of 5 for LEO Operations
+- Separate databases for each edition and per-customer data isolation in every query
+- Role-based access for Customer users; least-privilege administrative access with multi-factor authentication
+- Signed and verified webhooks, rate limiting, and abuse monitoring
+- Logging of administrative and security events
+- Backups and documented recovery procedures
+
+## 7. Security incidents
+
+Enrichify will notify the Customer without undue delay, and within 72 hours of confirming a breach of security that leads to unauthorized access to Customer personal information. The notice will describe what happened, the data affected, and the steps taken, and Enrichify will provide reasonable help with the Customer's own notification duties.
+
+## 8. Audits
+
+On written request no more than once a year, Enrichify will answer a reasonable security questionnaire and provide summaries of its security practices. Any on-site audit requires 30 days' notice, is at the Customer's cost, and is subject to confidentiality.
+
+## 9. Deletion and return
+
+Disconnecting a tool deletes its access token and, for LEO Operations, its stored timing data. On termination, the Customer may request an export within 30 days, after which Enrichify deletes Customer personal information within 60 days, except backups that expire on schedule and data retained to comply with law.
+
+## 10. Location
+
+Data is processed and stored in the United States.
