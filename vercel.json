@@ -14,6 +14,10 @@
   ],
   "rewrites": [
     {
+      "source": "/churches",
+      "destination": "/churches.html"
+    },
+    {
       "source": "/leo-church/",
       "destination": "https://enrichify-leo.vercel.app/leo/index.html"
     },
