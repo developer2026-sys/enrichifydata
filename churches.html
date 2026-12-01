@@ -150,7 +150,7 @@
   <div>
     <span class="label">Free 6-month trial</span>
     <h2 class="display">Request your ministry trial.</h2>
-    <p class="lead">The ministry program is for churches and 501(c)(3) nonprofits. We review each request and reply by email with your sign-in link.</p>
+    <p class="lead">The ministry program is for churches and nonprofits. We review each request and reply by email with your sign-in link.</p>
     <p class="biz">Running a business? Leo for businesses has its own free 30-day trial you can start right now. <a href="/leo/">Start the business trial</a></p>
   </div>
   <form id="rq" novalidate>
@@ -167,7 +167,7 @@
     </div>
     <div class="row2">
       <label>Website<input name="website" required maxlength="200" placeholder="yourchurch.org" /></label>
-      <label>EIN <span class="opt" id="einNote">(optional for churches)</span><input name="ein" maxlength="20" placeholder="12-3456789" /></label>
+      <label>EIN <span class="opt">(optional)</span><input name="ein" maxlength="20" placeholder="12-3456789" /></label>
     </div>
     <div class="row2">
       <label>Your name<input name="name" required maxlength="200" autocomplete="name" /></label>
@@ -193,8 +193,6 @@
 <script>
 (function () {
   var f = document.getElementById('rq'), msg = document.getElementById('msg'), sb = document.getElementById('sb');
-  var type = f.elements.orgType, note = document.getElementById('einNote');
-  type.addEventListener('change', function () { note.textContent = type.value === 'nonprofit' ? '(required)' : '(optional for churches)'; });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     msg.className = 'msg'; msg.textContent = '';
