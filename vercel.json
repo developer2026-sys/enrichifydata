@@ -18,6 +18,10 @@
       "destination": "/churches.html"
     },
     {
+      "source": "/operations",
+      "destination": "/operations.html"
+    },
+    {
       "source": "/leo-church/",
       "destination": "https://enrichify-leo.vercel.app/leo/index.html"
     },
