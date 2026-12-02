@@ -1,6 +1,6 @@
 # LEO Terms of Service
 
-Effective date: December 1, 2026.
+Effective date: December 1, 2026. Last updated: December 2, 2026.
 
 ## 1. Agreement
 
@@ -28,7 +28,9 @@ These Terms of Service ("Terms") are a contract between EnrichifyData LLC, an In
 
 4.2 You will not, and will not allow anyone to: (a) copy, modify, or create derivative works of the Service; (b) reverse engineer, decompile, disassemble, or attempt to discover source code, models, prompts, scoring methods, or underlying algorithms, except where law expressly permits despite this restriction; (c) access the Service to build or benchmark a competing product, or permit access by a competitor of Enrichify; (d) scrape, crawl, or use automated means to extract data or content; (e) resell, sublicense, rent, or provide the Service to third parties, unless you have a written partner agreement with us; (f) bypass security, rate limits, or access controls; or (g) use the Service in violation of the Acceptable Use Policy or law.
 
-4.3 All rights not expressly granted are reserved by Enrichify.
+4.3 **Help Content.** The Service includes help guides, help videos, video scripts, voiceover recordings, the guided tour, tutorials, and other training and support materials ("Help Content"). Help Content is provided only so your authorized users can learn and use the Service. You will not, and will not allow anyone to: (a) copy, download, record, or capture Help Content, except for brief notes for your own internal use of the Service; (b) share, post, publish, broadcast, or distribute Help Content outside your organization, including on websites, social media, or video platforms; (c) modify, translate, or create derivative works from Help Content; (d) use Help Content to create training, marketing, or support materials for any other product or service; (e) use Help Content to train, test, or improve any artificial intelligence or machine learning system; or (f) remove or alter any LEO or Enrichify name, logo, or notice in Help Content.
+
+4.4 All rights not expressly granted are reserved by Enrichify.
 
 ## 5. Your data and connected accounts
 
@@ -58,7 +60,7 @@ These Terms of Service ("Terms") are a contract between EnrichifyData LLC, an In
 
 ## 8. Intellectual property and feedback
 
-8.1 Enrichify and its licensors own the Service, including software, designs, scoring methods, prompts, signal and findings definitions, reports, documentation, and the LEO and Enrichify names and logos, and all related intellectual property. These Terms do not transfer any ownership to you.
+8.1 Enrichify and its licensors own the Service, including software, designs, scoring methods, prompts, signal and findings definitions, reports, documentation, Help Content, and the LEO and Enrichify names and logos, and all related intellectual property. These Terms do not transfer any ownership to you.
 
 8.2 If you send suggestions or feedback, we may use them without restriction or payment.
 
@@ -80,7 +82,7 @@ These Terms of Service ("Terms") are a contract between EnrichifyData LLC, an In
 
 11.2 EACH PARTY'S TOTAL LIABILITY ARISING OUT OF OR RELATING TO THESE TERMS WILL NOT EXCEED THE FEES YOU PAID FOR THE SERVICE IN THE 12 MONTHS BEFORE THE CLAIM, OR $100 IF YOU HAVE PAID NOTHING.
 
-11.3 These limits do not apply to your payment obligations, a party's breach of section 9, your breach of section 4.2 or the Acceptable Use Policy, or a party's indemnity obligations.
+11.3 These limits do not apply to your payment obligations, a party's breach of section 9, your breach of section 4.2, section 4.3, or the Acceptable Use Policy, or a party's indemnity obligations.
 
 ## 12. Indemnity
 
@@ -94,11 +96,11 @@ These Terms of Service ("Terms") are a contract between EnrichifyData LLC, an In
 
 13.1 These Terms last while you have an account. Paid subscriptions renew for the same term unless either party gives notice before renewal.
 
-13.2 We may suspend access immediately if we reasonably believe your use violates section 4.2 or the Acceptable Use Policy, threatens the security or availability of the Service, or exposes us or others to legal liability.
+13.2 We may suspend access immediately if we reasonably believe your use violates section 4.2, section 4.3, or the Acceptable Use Policy, threatens the security or availability of the Service, or exposes us or others to legal liability.
 
 13.3 Either party may terminate for material breach not cured within 30 days of written notice. You may cancel at any time in the Service or by emailing support@enrichifydata.com.
 
-13.4 On termination your right to use the Service ends. For 30 days after termination you may request an export of your account data that we still hold. After that we delete Customer Data within 60 days, except backups that expire on their normal schedule and records we must keep by law. Sections 4.2, 5.4, 8 through 12, 13.4, and 14 through 16 survive.
+13.4 On termination your right to use the Service ends. For 30 days after termination you may request an export of your account data that we still hold. After that we delete Customer Data within 60 days, except backups that expire on their normal schedule and records we must keep by law. Sections 4.2, 4.3, 5.4, 8 through 12, 13.4, and 14 through 16 survive.
 
 ## 14. Governing law and disputes
 
