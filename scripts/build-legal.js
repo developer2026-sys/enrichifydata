@@ -15,7 +15,7 @@ const style = src.match(/<style>[\s\S]*?<\/style>/)[0].replace('</style>', `
   .legal .docnav a.on { background:var(--grad); color:#fff; border-color:transparent; }
   .legal .eff { color:var(--muted); font-size:14px; }
 </style>`);
-const header = src.match(/<header>[\s\S]*?<\/header>/)[0].replace('href="#join">Join the waitlist', 'href="/waitlist">Join the waitlist');
+const header = src.match(/<header>[\s\S]*?<\/header>/)[0].replace('href="#join">Join the waitlist', 'href="/leo/#/signup">Start free trial').replace('href="/waitlist">Join the waitlist', 'href="/leo/#/signup">Start free trial');
 const footer = src.match(/<footer>[\s\S]*?<\/footer>/)[0].replace('<span>&copy; 2026 EnrichifyData LLC.</span>', '<span>&copy; 2026 EnrichifyData LLC. <a href="/legal/terms">Terms</a> &middot; <a href="/legal/privacy">Privacy</a> &middot; <a href="/legal/dpa">DPA</a> &middot; <a href="/legal/aup">Acceptable Use</a></span>');
 const docs = [['terms', 'Terms of Service'], ['privacy', 'Privacy Policy'], ['dpa', 'Data Processing Addendum'], ['aup', 'Acceptable Use Policy']];
 const nav = (k) => `<nav class="docnav">${docs.map(([d, t]) => `<a href="/legal/${d}"${d === k ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>`;
