@@ -45,6 +45,8 @@ We do not use connected-platform data for advertising, and we do not build profi
 
 To classify public social comments, we send the comment text, without the author's identity, to Anthropic's API. The response (topic, sentiment, request categories) is stored; the text is not. Our agreement with Anthropic does not allow it to use this data to train its models. LEO Operations does not send workplace message text to any AI provider; it uses rules that run inside our systems.
 
+When you use the LEO Help assistant, the question you type is sent through Vercel to Anthropic's API to generate an answer. We do not store the conversation.
+
 ## 6. How we share information
 
 We share personal information only with:
