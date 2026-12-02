@@ -2,7 +2,7 @@
 
 Effective date: December 1, 2026.
 
-This Data Processing Addendum ("DPA") is part of the LEO Terms of Service between EnrichifyData LLC ("Enrichify") and the Customer, and applies when Enrichify processes personal information on the Customer's behalf. If this DPA conflicts with the Terms on data protection, this DPA controls.
+This Data Processing Addendum ("DPA") is part of the LEO Terms of Service between Enrichify LLC ("Enrichify") and the Customer, and applies when Enrichify processes personal information on the Customer's behalf. If this DPA conflicts with the Terms on data protection, this DPA controls.
 
 ## 1. Roles
 

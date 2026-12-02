@@ -4,7 +4,7 @@ Effective date: December 1, 2026.
 
 ## 1. Who we are
 
-EnrichifyData LLC ("Enrichify," "we") operates LEO by Enrichify (the "Service"), including the business edition, the church and nonprofit edition, and LEO Operations. This policy explains what we collect, why, and the choices you have. It covers the Service and the LEO pages on enrichifydata.com. Questions: support@enrichifydata.com, or EnrichifyData LLC, 12175 Visionary Way, Fishers, Indiana 46038.
+Enrichify LLC ("Enrichify," "we") operates LEO by Enrichify (the "Service"), including the business edition, the church and nonprofit edition, and LEO Operations. This policy explains what we collect, why, and the choices you have. It covers the Service and the LEO pages on enrichifydata.com. Questions: support@enrichifydata.com, or Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038.
 
 For data our business customers connect to the Service, the customer decides what to connect and why, and we process it on the customer's behalf under our Data Processing Addendum.
 
@@ -106,4 +106,4 @@ We will post updates here with a new effective date and email account owners abo
 
 ## 14. Contact
 
-support@enrichifydata.com, or EnrichifyData LLC, 12175 Visionary Way, Fishers, Indiana 46038.
+support@enrichifydata.com, or Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038.

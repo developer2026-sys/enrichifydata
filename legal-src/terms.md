@@ -4,7 +4,7 @@ Effective date: December 1, 2026. Last updated: December 2, 2026.
 
 ## 1. Agreement
 
-These Terms of Service ("Terms") are a contract between EnrichifyData LLC, an Indiana limited liability company ("Enrichify," "we," "us"), and the organization that creates a LEO account ("Customer," "you"). They govern your use of LEO by Enrichify, including the business edition, the church and nonprofit edition, LEO Operations, and related websites, emails, and support (the "Service"). The person who accepts these Terms confirms they have authority to bind the Customer. If you do not agree, do not use the Service. The Privacy Policy, Acceptable Use Policy, and, for business customers, the Data Processing Addendum are part of these Terms.
+These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indiana limited liability company ("Enrichify," "we," "us"), and the organization that creates a LEO account ("Customer," "you"). They govern your use of LEO by Enrichify, including the business edition, the church and nonprofit edition, LEO Operations, and related websites, emails, and support (the "Service"). The person who accepts these Terms confirms they have authority to bind the Customer. If you do not agree, do not use the Service. The Privacy Policy, Acceptable Use Policy, and, for business customers, the Data Processing Addendum are part of these Terms.
 
 ## 2. Accounts
 
@@ -124,7 +124,7 @@ These Terms of Service ("Terms") are a contract between EnrichifyData LLC, an In
 
 16.4 **Publicity.** We may name you as a customer unless you ask us not to in writing.
 
-16.5 **Notices.** Notices to us go to EnrichifyData LLC, 12175 Visionary Way, Fishers, Indiana 46038, and support@enrichifydata.com. Notices to you go to your account owner's email.
+16.5 **Notices.** Notices to us go to Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038, and support@enrichifydata.com. Notices to you go to your account owner's email.
 
 16.6 **Entire agreement; severability; waiver.** These Terms, with the policies they reference and any order form, are the entire agreement on this subject. If a provision is unenforceable, the rest stays in effect. A failure to enforce is not a waiver.
 
@@ -132,4 +132,4 @@ These Terms of Service ("Terms") are a contract between EnrichifyData LLC, an In
 
 ## 17. Contact
 
-EnrichifyData LLC, 12175 Visionary Way, Fishers, Indiana 46038. support@enrichifydata.com.
+Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038. support@enrichifydata.com.

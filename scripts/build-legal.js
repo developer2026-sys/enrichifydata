@@ -16,12 +16,12 @@ const style = src.match(/<style>[\s\S]*?<\/style>/)[0].replace('</style>', `
   .legal .eff { color:var(--muted); font-size:14px; }
 </style>`);
 const header = src.match(/<header>[\s\S]*?<\/header>/)[0].replace('href="#join">Join the waitlist', 'href="/leo/#/signup">Start free trial').replace('href="/waitlist">Join the waitlist', 'href="/leo/#/signup">Start free trial');
-const footer = src.match(/<footer>[\s\S]*?<\/footer>/)[0].replace('<span>&copy; 2026 EnrichifyData LLC.</span>', '<span>&copy; 2026 EnrichifyData LLC. <a href="/legal/terms">Terms</a> &middot; <a href="/legal/privacy">Privacy</a> &middot; <a href="/legal/dpa">DPA</a> &middot; <a href="/legal/aup">Acceptable Use</a></span>');
+const footer = src.match(/<footer>[\s\S]*?<\/footer>/)[0].replace('<span>&copy; 2026 Enrichify LLC.</span>', '<span>&copy; 2026 Enrichify LLC. <a href="/legal/terms">Terms</a> &middot; <a href="/legal/privacy">Privacy</a> &middot; <a href="/legal/dpa">DPA</a> &middot; <a href="/legal/aup">Acceptable Use</a></span>');
 const docs = [['terms', 'Terms of Service'], ['privacy', 'Privacy Policy'], ['dpa', 'Data Processing Addendum'], ['aup', 'Acceptable Use Policy']];
 const nav = (k) => `<nav class="docnav">${docs.map(([d, t]) => `<a href="/legal/${d}"${d === k ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>`;
 const page = (title, body, k) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>${title} | LEO by Enrichify</title><meta name="description" content="${title} for LEO by Enrichify, operated by EnrichifyData LLC." />
+<title>${title} | LEO by Enrichify</title><meta name="description" content="${title} for LEO by Enrichify, operated by Enrichify LLC." />
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Questrial&display=swap" rel="stylesheet" />
 ${style}</head><body>
 ${header}
@@ -40,6 +40,6 @@ for (const [k, t] of docs) {
   let html = marked.parse(md).replace(/<p>Effective date:/, '<p class="eff">Effective date:');
   fs.writeFileSync(`${root}/legal/${k}.html`, page(`LEO ${t}`, html, k));
 }
-const idx = `<h1>LEO legal</h1><p class="eff">Effective December 1, 2026.</p><p>These documents govern use of LEO by Enrichify, operated by EnrichifyData LLC, 12175 Visionary Way, Fishers, Indiana 46038. Questions go to <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>.</p><ul>${docs.map(([d, t]) => `<li><a href="/legal/${d}">${t}</a></li>`).join('')}</ul>`;
+const idx = `<h1>LEO legal</h1><p class="eff">Effective December 1, 2026.</p><p>These documents govern use of LEO by Enrichify, operated by Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038. Questions go to <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>.</p><ul>${docs.map(([d, t]) => `<li><a href="/legal/${d}">${t}</a></li>`).join('')}</ul>`;
 fs.writeFileSync(`${root}/legal/index.html`, page('LEO Legal', idx, ''));
 console.log('built', fs.readdirSync(`${root}/legal`));
