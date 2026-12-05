@@ -63,6 +63,34 @@
   footer a { text-decoration:none; }
   @media (max-width:860px) { .hero .wrap, .form-wrap, .privacy { grid-template-columns:1fr; } .grid3, .steps { grid-template-columns:1fr; } header nav { display:none; } .hero .gk { max-width:180px; } .row2 { grid-template-columns:1fr; } }
 </style>
+<!-- AdRoll Pixel: retargeting (Leo campaign) -->
+<script type="text/javascript">
+    adroll_adv_id = "XNRMAGKT4NG3BCJVNEB3QT";
+    adroll_pix_id = "KQX7HRJVF5GAFMGP2TFFF4";
+    adroll_version = "2.0";
+
+    (function(w, d, e, o, a) {
+        w.adroll_tag_source = w.adroll_tag_source || "manual";
+        w.__adroll_loaded = true;
+        w.adroll = w.adroll || [];
+        w.adroll.f = [ 'setProperties', 'identify', 'track', 'identify_email', 'get_cookie' ];
+        var roundtripUrl = "https://s.adroll.com/j/" + adroll_adv_id + "/roundtrip.js";
+        for (a = 0; a < w.adroll.f.length; a++) {
+            w.adroll[w.adroll.f[a]] = w.adroll[w.adroll.f[a]] || (function(n) {
+                return function() {
+                    w.adroll.push([ n, arguments ])
+                }
+            })(w.adroll.f[a])
+        }
+
+        e = d.createElement('script');
+        o = d.getElementsByTagName('script')[0];
+        e.async = 1;
+        e.src = roundtripUrl;
+        o.parentNode.insertBefore(e, o);
+    })(window, document);
+    adroll.track("pageView");
+</script>
 </head>
 <body>
 <header><div class="wrap">
