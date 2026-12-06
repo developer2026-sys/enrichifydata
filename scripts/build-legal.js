@@ -1,7 +1,8 @@
 const fs = require('fs'); const { marked } = require('marked') /* npm i marked@14 */;
-const root = '/home/claude/enrichifydata';
-const src = fs.readFileSync(`${root}/legal/index.html`, 'utf8');
-const style = src.match(/<style>[\s\S]*?<\/style>/)[0].replace('</style>', `
+const root = process.env.SITE_ROOT || '/home/claude/enrichifydata';
+const src = fs.readFileSync(`${root}/legal/terms.html`, 'utf8'); // terms.html holds one clean copy of the legal styles
+const baseStyle = src.match(/<style>[\s\S]*?<\/style>/)[0];
+const style = baseStyle.includes('.legal h1 {') ? baseStyle : baseStyle.replace('</style>', `
   .legal h1 { font-family:Oswald,"Century Gothic",sans-serif; text-transform:uppercase; font-weight:400; font-size:40px; letter-spacing:.02em; margin:10px 0 6px; line-height:1.1; }
   .legal h2 { font-size:20px; margin:32px 0 10px; color:var(--ink); }
   .legal p, .legal li { color:var(--ink-2); font-size:16px; margin:10px 0; }
@@ -18,7 +19,7 @@ const style = src.match(/<style>[\s\S]*?<\/style>/)[0].replace('</style>', `
 const header = src.match(/<header>[\s\S]*?<\/header>/)[0].replace('href="#join">Join the waitlist', 'href="/leo/#/signup">Start free trial').replace('href="/waitlist">Join the waitlist', 'href="/leo/#/signup">Start free trial');
 const footer = src.match(/<footer>[\s\S]*?<\/footer>/)[0].replace('<span>&copy; 2026 Enrichify LLC.</span>', '<span>&copy; 2026 Enrichify LLC. <a href="/legal/terms">Terms</a> &middot; <a href="/legal/privacy">Privacy</a> &middot; <a href="/legal/dpa">DPA</a> &middot; <a href="/legal/aup">Acceptable Use</a></span>');
 const docs = [['terms', 'Terms of Service'], ['privacy', 'Privacy Policy'], ['dpa', 'Data Processing Addendum'], ['aup', 'Acceptable Use Policy']];
-const nav = (k) => `<nav class="docnav">${docs.map(([d, t]) => `<a href="/legal/${d}"${d === k ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>`;
+const nav = (k, list = docs) => `<nav class="docnav">${list.map(([d, t]) => `<a href="/legal/${d}"${d === k ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>`;
 const page = (title, body, k) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>${title} | LEO by Enrichify</title><meta name="description" content="${title} for LEO by Enrichify, operated by Enrichify LLC." />
@@ -39,6 +40,14 @@ for (const [k, t] of docs) {
   if (/\[(Effective|Privacy contact|Business address|Pricing|Breach|Counsel)/.test(md) || /DRAFT/.test(md)) throw new Error(`placeholder left in ${k}`);
   let html = marked.parse(md).replace(/<p>Effective date:/, '<p class="eff">Effective date:');
   fs.writeFileSync(`${root}/legal/${k}.html`, page(`LEO ${t}`, html, k));
+}
+// Revised documents published ahead of their effective date (Jan 6, 2027).
+const next = [['terms-2027', 'Terms of Service'], ['privacy-2027', 'Privacy Policy'], ['dpa-2027', 'Data Processing Addendum'], ['aup', 'Acceptable Use Policy']];
+for (const [k, t] of next.slice(0, 3)) {
+  const md = fs.readFileSync(`${root}/legal-src/${k}.md`, 'utf8');
+  if (/\[(Effective|Privacy contact|Business address|Pricing|Breach|Counsel|Or:|Attorney)/.test(md) || /DRAFT/.test(md)) throw new Error(`placeholder left in ${k}`);
+  const html = marked.parse(md).replace(/<p>Effective date:/, '<p class="eff">Effective date:');
+  fs.writeFileSync(`${root}/legal/${k}.html`, page(`LEO ${t} (effective January 6, 2027)`, html, k).replace(nav(k), nav(k, next)));
 }
 const idx = `<h1>LEO legal</h1><p class="eff">Effective December 1, 2026.</p><p>These documents govern use of LEO by Enrichify, operated by Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038. Questions go to <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>.</p><ul>${docs.map(([d, t]) => `<li><a href="/legal/${d}">${t}</a></li>`).join('')}</ul>`;
 fs.writeFileSync(`${root}/legal/index.html`, page('LEO Legal', idx, ''));
