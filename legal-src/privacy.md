@@ -2,6 +2,8 @@
 
 Effective date: December 1, 2026.
 
+**Update:** A revised Privacy Policy takes effect January 6, 2027. [Read the revised Privacy Policy](/legal/privacy-2027).
+
 ## 1. Who we are
 
 Enrichify LLC ("Enrichify," "we") operates LEO by Enrichify (the "Service"), including the business edition, the church and nonprofit edition, and LEO Operations. This policy explains what we collect, why, and the choices you have. It covers the Service and the LEO pages on enrichifydata.com. Questions: support@enrichifydata.com, or Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038.

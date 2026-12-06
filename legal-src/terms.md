@@ -2,6 +2,8 @@
 
 Effective date: December 1, 2026. Last updated: December 2, 2026.
 
+**Update:** A revised Terms of Service takes effect January 6, 2027. [Read the revised Terms of Service](/legal/terms-2027).
+
 ## 1. Agreement
 
 These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indiana limited liability company ("Enrichify," "we," "us"), and the organization that creates a LEO account ("Customer," "you"). They govern your use of LEO by Enrichify, including the business edition, the church and nonprofit edition, LEO Operations, and related websites, emails, and support (the "Service"). The person who accepts these Terms confirms they have authority to bind the Customer. If you do not agree, do not use the Service. The Privacy Policy, Acceptable Use Policy, and, for business customers, the Data Processing Addendum are part of these Terms.
