@@ -1000,6 +1000,18 @@
 
 <script>
 (function () {
+  // Scroll reveal: sections fade in as they enter the screen. Falls back to showing everything.
+  var els = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showAll() { Array.prototype.forEach.call(els, function (el) { el.classList.add('in'); }); }
+  if (!('IntersectionObserver' in window) || reduce) return showAll();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+  setTimeout(showAll, 4000); // safety net so nothing stays hidden
+})();
+(function () {
   // Click-to-play YouTube: nothing loads from YouTube until the visitor presses play.
   var h = location.hostname, sandboxed = /claude|anthropic/.test(h) || location.protocol === 'file:';
   document.querySelectorAll('.vid[data-yt]').forEach(function (box) {
