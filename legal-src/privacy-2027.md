@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: January 6, 2027. Published: December 6, 2026.
+Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 9, 2026 (LEO Operations work tools added in sections 2, 3, and 7).
 
 ## 1. Who we are
 
@@ -14,11 +14,11 @@ For data our business customers connect to the Service, the customer decides wha
 
 **Waitlist and trial requests.** Organization name, type, website, contact name, role, work email, optional phone, and anything you choose to tell us.
 
-**Connected account access.** When a customer connects Facebook, Instagram, YouTube, Slack, GitHub, or Zendesk, we receive and store an access token, encrypted at rest, plus the names and IDs of the Pages, channels, repositories, or ticket groups the customer selects.
+**Connected account access.** When a customer connects Facebook, Instagram, YouTube, or a LEO Operations work tool (Slack, GitHub, Zendesk, Freshdesk, Jira, Trello, Asana, Monday.com, Zoom, or Salesforce), we receive and store an access token or API key, encrypted at rest, plus the names and IDs of the Pages, channels, repositories, ticket groups, projects, boards, or groups the customer selects.
 
 **Public social comments (signals).** For accounts a customer connects, we read public posts and comments. We use the text only to classify it, then discard it. We keep: the date, the platform, the location it belongs to, a topic label, sentiment scores, request categories, and a salted one-way hash of the item ID used only to avoid counting it twice.
 
-**Workplace activity (LEO Operations).** For Slack channels, GitHub repositories, and Zendesk ticket groups a customer selects, we keep timing and counts: when an item was created, when it first got a response or review, when it closed, whether it reopened, whether it was a question or mentioned being blocked, a topic label, and the team or channel name. Text is classified in memory and discarded.
+**Workplace activity (LEO Operations).** For the Slack channels, GitHub repositories, Zendesk and Freshdesk ticket groups, Jira projects, Trello, Asana, and Monday.com boards or projects, and Salesforce teams a customer selects, we keep timing and counts: when an item was created, when it first got a response or review, when it closed, whether it reopened, stalled, or passed its due date, whether it was a question or mentioned being blocked, a topic label, and the team or channel name. Text is classified in memory and discarded. For the Zoom groups a customer selects, we keep meeting timing only: when a meeting started and ended, how long it ran, and how many people joined. We never collect Zoom meeting titles, chat, recordings, transcripts, or who attended.
 
 **Operational Data Program (optional).** If a customer's account owner joins this program, we also collect the text of messages, issues, tickets, and tasks from the connected work tools that are eligible for it. We anonymize the text before storing it: we remove names, usernames, emails, phone numbers, IDs, and organization and customer names. We store the anonymized text in a separate database. We never include direct messages or private channels. Customers who do not join are not affected.
 
@@ -26,7 +26,7 @@ For data our business customers connect to the Service, the customer decides wha
 
 ## 3. What we never collect or keep
 
-- The text of public comments, or the text of Slack messages, code, or support tickets, except anonymized workplace text from customers who join the Operational Data Program
+- The text of public comments, or the text of Slack messages, code, support tickets, issues, tasks, or deals, except anonymized workplace text from customers who join the Operational Data Program
 - Names, usernames, profile photos, emails, phone numbers, or platform user IDs of commenters or of a customer's employees
 - Direct messages or private Slack channels
 - Payment card numbers (when paid plans launch, payments will be handled by a payment processor)
@@ -72,7 +72,7 @@ We also disclose information when required by law or legal process, to protect r
 
 **Meta.** LEO reads public posts and comments on Facebook Pages and Instagram business accounts you connect, under the Meta Platform Terms. You can remove LEO in your Facebook Business Integrations settings.
 
-**Slack, GitHub, Zendesk.** LEO reads only the channels, repositories, and ticket groups you select, with the permissions shown when you install it. A workspace or organization admin can remove LEO at any time, which stops all access.
+**Slack, GitHub, Zendesk, Freshdesk, Jira, Trello, Asana, Monday.com, Zoom, Salesforce.** LEO reads only the channels, repositories, ticket groups, projects, boards, and groups you select, with the permissions shown when you connect it. A workspace or organization admin can remove LEO, or revoke the API key you gave it, at any time, which stops all access.
 
 Disconnecting any account in LEO deletes its stored access token and, for LEO Operations, its stored timing data.
 
