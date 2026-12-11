@@ -616,6 +616,7 @@
   .appcard .qr { width: 170px; height: 170px; margin: 16px auto 10px; border: 1px solid var(--line); border-radius: 12px; }
   .appcard small { color: var(--muted); font-size: 14px; }
   @media (max-width: 860px) { .getapp .grid { grid-template-columns: 1fr; gap: 32px; } .appcard { display: none; } }
+  [hidden] { display: none !important; }
 </style>
 <!-- AdRoll Pixel: retargeting (Leo campaign) -->
 <script type="text/javascript">
@@ -838,17 +839,19 @@
     <span class="label">For marketing agencies</span>
     <h2 class="display">Give every client a reason to keep you.</h2>
     <p class="lead">Resell LEO under your brand. Your clients get customer signals, revenue protection and one-click replies. You get a monthly report that proves your value, and a margin on every client.</p>
-    <div class="cards3 plans">
+    <!-- Agency prices hidden during the beta. Remove "hidden" on the next two elements to show them again. -->
+    <div class="cards3 plans" hidden>
       <div class="card"><h3>Agency Starter</h3><div class="price">$399<small>/month</small></div><p>5 client workspaces included, then $69 per client.</p><ul class="plan-list"><li>Unlimited users</li><li>Every LEO feature for each client</li><li>LEO branded</li></ul></div>
       <div class="card featured"><h3>Agency Growth</h3><div class="price">$1,199<small>/month</small></div><p>20 client workspaces included, then $55 per client.</p><ul class="plan-list"><li>Unlimited users</li><li>White-label: your logo and brand</li><li>Every client in one view</li></ul></div>
       <div class="card"><h3>Agency Scale</h3><div class="price">$2,999<small>/month</small></div><p>60 client workspaces included, then $45 per client.</p><ul class="plan-list"><li>Everything in Growth</li><li>Bill your clients through LEO at your own price</li><li>Priority onboarding</li></ul></div>
     </div>
-    <p class="math-note"><b>The math:</b> suggested retail is $199 per client a month. A 25-client agency on Growth pays $1,474 a month and bills $4,975, about $3,500 a month in margin before any managed-reply service.</p>
+    <p class="math-note" hidden><b>The math:</b> suggested retail is $199 per client a month. A 25-client agency on Growth pays $1,474 a month and bills $4,975, about $3,500 a month in margin before any managed-reply service.</p>
     <div class="ctas" style="margin-top:22px"><a class="btn btn-primary" href="https://calendly.com/rsmith-enrichifydata/roosevelt-smith-consultation">Become a founding partner</a></div>
   </div>
 </section>
 
-<section id="pricing">
+<!-- Pricing hidden during the beta (owner decision Dec 11, 2026). Remove "hidden" to show it again. -->
+<section id="pricing" hidden>
   <div class="wrap reveal">
     <span class="label">Pricing</span>
     <h2 class="display">Simple plans for one location or many.</h2>
