@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: December 1, 2026. Updated: December 9, 2026 (LEO Operations work tools added in sections 2, 3, and 7).
+Effective date: December 1, 2026. Updated: December 11, 2026 (Google user data disclosures added in sections 2 and 7).
 
 **Update:** A revised Privacy Policy takes effect January 6, 2027. [Read the revised Privacy Policy](/legal/privacy-2027).
 
@@ -16,7 +16,7 @@ For data our business customers connect to the Service, the customer decides wha
 
 **Waitlist and trial requests.** Organization name, type, website, contact name, role, work email, optional phone, and anything you choose to tell us.
 
-**Connected account access.** When a customer connects Facebook, Instagram, YouTube, or a LEO Operations work tool (Slack, GitHub, Zendesk, Freshdesk, Jira, Trello, Asana, Monday.com, Zoom, or Salesforce), we receive and store an access token or API key, encrypted at rest, plus the names and IDs of the Pages, channels, repositories, ticket groups, projects, boards, or groups the customer selects.
+**Connected account access.** When a customer connects Facebook, Instagram, a Google Business Profile, YouTube, or a LEO Operations work tool (Slack, GitHub, Zendesk, Freshdesk, Jira, Trello, Asana, Monday.com, Zoom, or Salesforce), we receive and store an access token or API key, encrypted at rest, plus the names and IDs of the Pages, channels, repositories, ticket groups, projects, boards, or groups the customer selects.
 
 **Public social comments (signals).** For accounts a customer connects, we read public posts and comments. We use the text only to classify it, then discard it. We keep: the date, the platform, the location it belongs to, a topic label, sentiment scores, request categories, and a salted one-way hash of the item ID used only to avoid counting it twice.
 
@@ -64,7 +64,60 @@ We also disclose information when required by law or legal process, to protect r
 
 ## 7. Platform data policies
 
-**Google and YouTube.** LEO's use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. LEO uses YouTube API Services; by connecting YouTube you also agree to the [YouTube Terms of Service](https://www.youtube.com/t/terms), and Google's handling of data is described in the [Google Privacy Policy](https://policies.google.com/privacy). You can revoke LEO's access at any time in your [Google security settings](https://myaccount.google.com/permissions).
+### Google user data
+
+This part explains how LEO handles data it receives from Google when a customer connects a Google Business Profile or a YouTube channel. LEO's use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. LEO uses YouTube API Services; by connecting YouTube you also agree to the [YouTube Terms of Service](https://www.youtube.com/t/terms), and Google's handling of data is described in the [Google Privacy Policy](https://policies.google.com/privacy).
+
+**Data LEO accesses.**
+
+| Google permission | What LEO accesses | Why |
+| --- | --- | --- |
+| Google Business Profile (business.manage) | The Business Profile accounts and locations you choose: location name, ID, and city. Reviews on those locations: review text, star rating, review date, review ID, and whether the business has already replied. | To show your reviews in LEO, turn them into signals, draft replies, and post the reply you approve |
+| YouTube, read only (youtube.readonly) | Your channel's name and ID. | To identify your channel so LEO can find comments on its videos |
+| YouTube, manage (youtube.force-ssl), only when YouTube replies are turned on | Your channel's name and ID, and permission to post a reply to a comment. | To post the reply you approve to a comment on your channel |
+
+Through the YouTube Data API, LEO also reads the public comments on your channel's videos: comment text, date, comment ID, and whether your channel has replied. LEO does not store the names, photos, email addresses, or account IDs of reviewers or commenters; it checks a comment's author only to tell whether the comment came from your own channel. LEO never deletes or changes reviews, comments, or videos; it can only post or update your business's own reply. LEO does not access Gmail, Google Drive, Calendar, Contacts, or any other Google data.
+
+**How LEO uses it.**
+
+- To show your reviews and comments to the signed-in users of your workspace on the Respond page, so you can answer them
+- To classify the text into signals (topic, sentiment, and request category) for your dashboard, alerts, and daily brief
+- To draft suggested replies, and to post a reply to Google or YouTube only when an admin in your workspace clicks Send or approves a group reply
+- To count replies for your response scoreboard
+
+LEO uses Google user data only to provide and improve these features for you. We do not use Google user data for advertising, do not sell it, do not use it to build profiles of reviewers or commenters, do not use it to develop, improve, or train general-purpose AI or machine learning models, and do not include it in any anonymized data product or data licensing program. Enrichify staff do not read your Google user data unless you ask us to for support, it is needed for security or to investigate abuse, it is required by law, or it has been aggregated and anonymized for internal operations.
+
+**Who receives it.**
+
+- **Anthropic, PBC** (our AI provider) receives review or comment text and star ratings, with email addresses, phone numbers, links, and @mentions removed, to classify the text and draft replies. Our agreement with Anthropic does not allow it to use this data to train its models.
+- **Google** receives the replies you approve, which LEO posts to your Business Profile or YouTube channel.
+- **Vercel Inc.** (hosting) and **MongoDB, Inc.** (database) process data only on our instructions. The database holds the encrypted access tokens and the derived signals, not review or comment text.
+- **Resend** delivers your daily brief and alerts, which contain counts and links, not review or comment text.
+
+We do not share, transfer, or disclose Google user data with anyone else, except when required by law, to protect safety and security, or as part of a merger, acquisition, or sale of assets after obtaining your explicit consent.
+
+**How LEO protects it.**
+
+- All data moving between LEO, Google, and our providers is encrypted in transit with HTTPS (TLS).
+- Google access and refresh tokens are encrypted at rest with AES-256-GCM, and the encryption key is kept separate from the database.
+- Review and comment text is processed in memory and is not written to our database. LEO refers to a review or comment by a salted one-way hash or an encrypted reference, not by Google's ID.
+- Email addresses, phone numbers, links, and @mentions are removed from text before it is sent to our AI provider.
+- Only signed-in users of your workspace can see your reviews and comments, and only workspace admins can post replies. Sign-ins and account changes are logged, and requests are rate limited.
+- Administrative access to production systems is limited to Enrichify personnel who need it.
+
+**How long LEO keeps it, and how to delete it.**
+
+| Google user data | Kept for |
+| --- | --- |
+| Review and comment text | Not stored. Fetched from Google when needed and discarded after the request |
+| Access and refresh tokens | Until you disconnect the account in LEO or your workspace closes |
+| Location and channel names and IDs | Until you disconnect the account in LEO or your workspace closes |
+| Signals derived from reviews and comments (date, topic, sentiment, category, and a hashed ID; no text) | While your workspace is open, then deleted as described in section 8 |
+| Encrypted reference to a review or comment assigned to a teammate | Until the task is deleted or your workspace closes |
+
+A workspace admin can disconnect Google Business Profile or YouTube at any time in LEO Settings, which immediately deletes the stored tokens and account details. You can also remove LEO's access in your [Google account permissions](https://myaccount.google.com/permissions), after which LEO can no longer reach your Google data. To have all data LEO holds from your Google accounts deleted, including derived signals, email support@enrichifydata.com; we delete it within 30 days of your request.
+
+### Other platforms
 
 **Meta.** LEO reads public posts and comments on Facebook Pages and Instagram business accounts you connect, under the Meta Platform Terms. You can remove LEO in your Facebook Business Integrations settings.
 
