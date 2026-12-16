@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 11, 2026 (Google user data disclosures added in sections 2 and 7).
+Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 16, 2026 (deletion of Google user data on request within 7 days, section 7).
 
 ## 1. Who we are
 
@@ -119,7 +119,7 @@ We do not share, transfer, or disclose Google user data with anyone else, except
 | Signals derived from reviews and comments (date, topic, sentiment, category, and a hashed ID; no text) | While your workspace is open, then deleted as described in section 8 |
 | Encrypted reference to a review or comment assigned to a teammate | Until the task is deleted or your workspace closes |
 
-A workspace admin can disconnect Google Business Profile or YouTube at any time in LEO Settings, which immediately deletes the stored tokens and account details. You can also remove LEO's access in your [Google account permissions](https://myaccount.google.com/permissions), after which LEO can no longer reach your Google data. To have all data LEO holds from your Google accounts deleted, including derived signals, email support@enrichifydata.com; we delete it within 30 days of your request.
+A workspace admin can disconnect Google Business Profile or YouTube at any time in LEO Settings, which immediately deletes the stored tokens and account details. You can also remove LEO's access in your [Google account permissions](https://myaccount.google.com/permissions), after which LEO can no longer reach your Google data. To have all data LEO holds from your Google accounts deleted, including derived signals, email support@enrichifydata.com; we delete it within 7 days of your request.
 
 ### Other platforms
 
