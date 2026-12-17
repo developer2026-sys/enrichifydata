@@ -83,7 +83,7 @@
 <span class="label">Legal</span>
 <nav class="docnav"><a href="/legal/terms-2027">Terms of Service</a><a href="/legal/privacy-2027" class="on">Privacy Policy</a><a href="/legal/dpa-2027">Data Processing Addendum</a><a href="/legal/aup">Acceptable Use Policy</a></nav>
 <h1>LEO Privacy Policy</h1>
-<p class="eff">Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 16, 2026 (deletion of Google user data on request within 7 days, section 7).</p>
+<p class="eff">Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 17, 2026 (LinkedIn data disclosures added in section 7).</p>
 <h2>1. Who we are</h2>
 <p>Enrichify LLC (&quot;Enrichify,&quot; &quot;we&quot;) operates LEO by Enrichify (the &quot;Service&quot;), including the business edition, the church and nonprofit edition, and LEO Operations. This policy explains what we collect, why, and the choices you have. It covers the Service and the LEO pages on enrichifydata.com. Questions: <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>, or Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038.</p>
 <p>For data our business customers connect to the Service, the customer decides what to connect and why, and we process it on the customer&#39;s behalf under our Data Processing Addendum.</p>
@@ -233,6 +233,18 @@
 </tr>
 </tbody></table>
 <p>A workspace admin can disconnect Google Business Profile or YouTube at any time in LEO Settings, which immediately deletes the stored tokens and account details. You can also remove LEO&#39;s access in your <a href="https://myaccount.google.com/permissions">Google account permissions</a>, after which LEO can no longer reach your Google data. To have all data LEO holds from your Google accounts deleted, including derived signals, email <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>; we delete it within 7 days of your request.</p>
+<h3>LinkedIn data</h3>
+<p>When a workspace admin connects a LinkedIn Page they administer, LEO uses LinkedIn&#39;s Community Management API with the permissions shown on LinkedIn&#39;s sign-in screen.</p>
+<p><strong>What LEO accesses.</strong> The list of LinkedIn Pages the admin manages, the Page&#39;s own posts, and the comments and replies members leave on those posts, including the comment text and time. LEO does not read members&#39; profiles, connections, messages, or activity outside the Page you connect.</p>
+<p><strong>How LEO uses it.</strong></p>
+<ul>
+<li>To show comments on your Page&#39;s posts to the signed-in users of your workspace on the Respond page, so you can answer them</li>
+<li>To classify comment text into signals (topic, sentiment, and request category) for your dashboard, alerts, and daily brief</li>
+<li>To draft suggested replies, and to post a reply as your Page only when an admin in your workspace clicks Send or approves a group reply</li>
+</ul>
+<p>LEO uses LinkedIn data only to provide these features to the workspace that connected the Page. We do not use LinkedIn data for advertising or ad targeting, do not sell, license, or rent it, do not build profiles of members, do not combine it with data from other sources to identify or learn about members, do not use it to develop, improve, or train any AI or machine learning model, and do not include it in any anonymized data product, data licensing program, or the Operational Data Program.</p>
+<p><strong>Who receives it.</strong> Anthropic, PBC (our AI provider) receives comment text with names, email addresses, phone numbers, links, and @mentions removed, to classify it and draft replies; our agreement with Anthropic does not allow it to train on this data. LinkedIn receives the replies you approve. Vercel Inc. (hosting) and MongoDB, Inc. (database) process data only on our instructions.</p>
+<p><strong>How long LEO keeps it, and how to delete it.</strong> Comment text and commenter details are not stored: LEO fetches them from LinkedIn when needed and discards them after the request. LEO keeps the encrypted access token and the Page name and ID until you disconnect the Page or your workspace closes, and signals (date, topic, sentiment, category, and a hashed ID, with no text and no member identity) while your workspace is open. A workspace admin can disconnect LinkedIn in LEO Settings at any time, which immediately deletes the stored token and Page details. You can also remove LEO in your LinkedIn settings under Data privacy, Permitted services. To have all data LEO holds from LinkedIn deleted, including signals, email <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>; we delete it within 7 days of your request.</p>
 <h3>Other platforms</h3>
 <p><strong>Meta.</strong> LEO reads public posts and comments on Facebook Pages and Instagram business accounts you connect, under the Meta Platform Terms. You can remove LEO in your Facebook Business Integrations settings.</p>
 <p><strong>Slack, GitHub, Zendesk, Freshdesk, Jira, Trello, Asana, Monday.com, Zoom, Salesforce.</strong> LEO reads only the channels, repositories, ticket groups, projects, boards, and groups you select, with the permissions shown when you connect it. A workspace or organization admin can remove LEO, or revoke the API key you gave it, at any time, which stops all access.</p>
