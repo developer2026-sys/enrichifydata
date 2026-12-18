@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: December 1, 2026. Updated: December 17, 2026 (LinkedIn and TikTok data disclosures added in section 7). Previously updated December 16, 2026 (deletion of Google user data on request within 7 days) and December 11, 2026 (Google user data disclosures added in sections 2 and 7).
+Effective date: December 1, 2026. Updated: December 18, 2026 (ElevenLabs added for spoken LEO Help answers in section 5; LinkedIn and TikTok data disclosures added December 17 in section 7).
 
 **Update:** A revised Privacy Policy takes effect January 6, 2027. [Read the revised Privacy Policy](/legal/privacy-2027).
 
@@ -47,7 +47,7 @@ We do not use connected-platform data for advertising, and we do not build profi
 
 To classify public social comments, we send the comment text, without the author's identity, to Anthropic's API. The response (topic, sentiment, request categories) is stored; the text is not. Our agreement with Anthropic does not allow it to use this data to train its models. LEO Operations does not send workplace message text to any AI provider; it uses rules that run inside our systems.
 
-When you use the LEO Help assistant, the question you type is sent through Vercel to Anthropic's API to generate an answer. We do not store the conversation.
+When you use the LEO Help assistant, the question you type is sent through Vercel to Anthropic's API to generate an answer. We do not store the conversation. If you click Listen on an answer, the answer text (never your question) is sent to ElevenLabs, Inc. to turn it into speech. We keep the audio of that answer for up to 90 days so it can be replayed without being made again. Our agreement with ElevenLabs does not allow it to use this data to train its models.
 
 ## 6. How we share information
 
@@ -58,7 +58,8 @@ We share personal information only with:
 | Vercel Inc. | Hosting and application servers (United States) |
 | MongoDB, Inc. (Atlas) | Database hosting (United States) |
 | Resend | Delivery of service emails and briefings |
-| Anthropic, PBC | AI classification of public social comment text |
+| Anthropic, PBC | AI classification of public social comment text and reply drafts |
+| ElevenLabs, Inc. | Reading LEO Help answers aloud when you click Listen |
 
 We also disclose information when required by law or legal process, to protect rights, safety, and security, or as part of a merger, acquisition, or sale of assets, in which case this policy continues to apply. We will update this list before adding a new provider that processes personal information.
 

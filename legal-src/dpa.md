@@ -37,7 +37,7 @@ The Customer will:
 
 ## 5. Sub-processors
 
-The Customer authorizes these sub-processors: Vercel Inc. (hosting), MongoDB, Inc. (database), Resend (email delivery), and Anthropic, PBC (AI classification of public social comment text; not used for LEO Operations data). Enrichify will bind each sub-processor to data protection terms at least as protective as this DPA, remain responsible for their performance, and give at least 30 days' notice by email or in-product before adding or replacing a sub-processor. The Customer may object on reasonable data protection grounds; if the parties cannot resolve it, the Customer may terminate the affected service and receive a pro-rated refund.
+The Customer authorizes these sub-processors: Vercel Inc. (hosting), MongoDB, Inc. (database), Resend (email delivery), Anthropic, PBC (AI classification of public social comment text and reply drafts; not used for LEO Operations data), and ElevenLabs, Inc. (reading LEO Help answers aloud on request; receives the answer text only). Enrichify will bind each sub-processor to data protection terms at least as protective as this DPA, remain responsible for their performance, and give at least 30 days' notice by email or in-product before adding or replacing a sub-processor. The Customer may object on reasonable data protection grounds; if the parties cannot resolve it, the Customer may terminate the affected service and receive a pro-rated refund.
 
 ## 6. Security measures
 
