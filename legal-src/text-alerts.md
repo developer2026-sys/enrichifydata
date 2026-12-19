@@ -24,7 +24,7 @@ Example: "LEO: [teammate first name] nudged you. See what it is: https://www.enr
 
 Sign in to LEO, open Settings, then Your notifications, and find "Text me when someone needs me." Enter your own US mobile number and check the box next to this statement:
 
-"I agree to receive text message alerts from LEO by Enrichify (Enrichify LLC) at this number for the alert types I choose. Msg frequency varies, up to 8 per day. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase."
+"I agree to receive text message alerts from LEO by Enrichify (ENRICHIFY LLC) at this number for the alert sections I choose, such as when a teammate needs something from me, a task is assigned to me, or an urgent signal rises. Msg frequency varies, up to 8 per day. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase."
 
 Tap Send code. LEO texts you a 6-digit code. Type it into LEO to turn alerts on, then choose your alert sections. The box is never checked for you, and alerts never start without the code.
 
