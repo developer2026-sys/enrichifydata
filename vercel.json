@@ -14,6 +14,10 @@
   ],
   "rewrites": [
     {
+      "source": "/interview",
+      "destination": "/interview.html"
+    },
+    {
       "source": "/churches",
       "destination": "/churches.html"
     },

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /interview
 
 Sitemap: https://www.enrichifydata.com/sitemap.xml
