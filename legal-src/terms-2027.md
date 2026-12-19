@@ -150,6 +150,10 @@ These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indian
 
 16.7 **Independent parties.** The parties are independent contractors.
 
+## 16A. Text message alerts
+
+LEO text alerts are optional. Each user opts in inside LEO Settings with their own US mobile number, a consent box and a code sent to that number, and chooses which alert sections to receive (for example, a teammate needs something from you, a task is assigned to you, or an urgent signal rises). Program: LEO alerts by Enrichify LLC. Message frequency varies, up to 8 per day, with no texts between 8 PM and 7 AM in the workspace time zone. Msg & data rates may apply. Reply STOP to opt out, START to opt back in, or HELP for help, or turn texts off in Settings. Support: support@enrichifydata.com. Carriers are not liable for delayed or undelivered messages. Consent to texts is not a condition of any purchase. See [LEO text alerts](/legal/text-alerts) and our Privacy Policy.
+
 ## 17. Contact
 
 Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038. support@enrichifydata.com.

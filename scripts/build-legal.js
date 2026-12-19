@@ -18,7 +18,7 @@ const style = baseStyle.includes('.legal h1 {') ? baseStyle : baseStyle.replace(
 </style>`);
 const header = src.match(/<header>[\s\S]*?<\/header>/)[0].replace('href="#join">Join the waitlist', 'href="/leo/#/signup">Start free trial').replace('href="/waitlist">Join the waitlist', 'href="/leo/#/signup">Start free trial');
 const footer = src.match(/<footer>[\s\S]*?<\/footer>/)[0].replace('<span>&copy; 2026 Enrichify LLC.</span>', '<span>&copy; 2026 Enrichify LLC. <a href="/legal/terms">Terms</a> &middot; <a href="/legal/privacy">Privacy</a> &middot; <a href="/legal/dpa">DPA</a> &middot; <a href="/legal/aup">Acceptable Use</a></span>');
-const docs = [['terms', 'Terms of Service'], ['privacy', 'Privacy Policy'], ['dpa', 'Data Processing Addendum'], ['aup', 'Acceptable Use Policy']];
+const docs = [['terms', 'Terms of Service'], ['privacy', 'Privacy Policy'], ['dpa', 'Data Processing Addendum'], ['aup', 'Acceptable Use Policy'], ['text-alerts', 'Text alerts']];
 const nav = (k, list = docs) => `<nav class="docnav">${list.map(([d, t]) => `<a href="/legal/${d}"${d === k ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>`;
 const page = (title, body, k) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />

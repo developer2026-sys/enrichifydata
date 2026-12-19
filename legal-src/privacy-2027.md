@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 18, 2026 (ElevenLabs added for spoken LEO Help answers in section 5; LinkedIn and TikTok data disclosures added December 17 in section 7).
+Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 19, 2026 (text alerts: mobile numbers in section 2, Twilio and text message terms in section 6; ElevenLabs added for spoken LEO Help answers in section 5; LinkedIn and TikTok data disclosures added December 17 in section 7).
 
 ## 1. Who we are
 
@@ -21,6 +21,8 @@ For data our business customers connect to the Service, the customer decides wha
 **Workplace activity (LEO Operations).** For the Slack channels, GitHub repositories, Zendesk and Freshdesk ticket groups, Jira projects, Trello, Asana, and Monday.com boards or projects, and Salesforce teams a customer selects, we keep timing and counts: when an item was created, when it first got a response or review, when it closed, whether it reopened, stalled, or passed its due date, whether it was a question or mentioned being blocked, a topic label, and the team or channel name. Text is classified in memory and discarded. For the Zoom groups a customer selects, we keep meeting timing only: when a meeting started and ended, how long it ran, and how many people joined. We never collect Zoom meeting titles, chat, recordings, transcripts, or who attended.
 
 **Operational Data Program (optional).** If a customer's account owner joins this program, we also collect the text of messages, issues, tickets, and tasks from the connected work tools that are eligible for it. We anonymize the text before storing it: we remove names, usernames, emails, phone numbers, IDs, and organization and customer names. We store the anonymized text in a separate database. We never include direct messages or private channels. Customers who do not join are not affected.
+
+**Mobile number (text alerts).** Only if you opt in to LEO text alerts: your mobile number, when you agreed and to which consent wording, which alert sections you chose, and whether you have opted out. The number is stored encrypted, used only to send the alerts you chose, and never shown to your teammates.
 
 **Usage and device data.** IP address, browser type, pages used, and timestamps, used for security, rate limiting, troubleshooting, and service improvement. One session cookie keeps you signed in. The app stores small preferences (such as your selected location) in your browser.
 
@@ -63,9 +65,12 @@ We share personal information only with:
 | Resend | Delivery of service emails and briefings |
 | Anthropic, PBC | AI classification of public social comment text and reply drafts |
 | ElevenLabs, Inc. | Reading LEO Help answers aloud when you click Listen |
+| Twilio Inc. | Delivery of text message alerts you opt in to (United States) |
 | Data partners and AI developers | Research, analytics, and model training using Anonymized Operational Data only, under contracts that prohibit re-identification |
 
 We also disclose information when required by law or legal process, to protect rights, safety, and security, or as part of a merger, acquisition, or sale of assets, in which case this policy continues to apply. We will update this list before adding a new provider that processes personal information.
+
+**Text messages.** LEO text alerts are sent through Twilio only to people who opt in with their own number in LEO Settings. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties. Reply STOP to any LEO text to opt out. Details: [LEO text alerts](/legal/text-alerts).
 
 ## 7. Platform data policies
 
