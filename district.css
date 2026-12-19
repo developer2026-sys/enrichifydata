@@ -1,0 +1,164 @@
+/* District map redesign layer. Loaded after the page styles; changes the look only. */
+@font-face { font-family: Overpass; src: url(/fonts/overpass-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Overpass; src: url(/fonts/overpass-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Overpass; src: url(/fonts/overpass-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Overpass; src: url(/fonts/overpass-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  --ink: #1c2733; --ink-2: #3f4b57; --muted: #5d6975; --line: #d5dee5; --bg: #eef3f6; --paper: #eef3f6;
+  --blue: #16729f; --blue-2: #1d8cc4; --blue-soft: #e3f0f7; --blue-deep: #0f4f70;
+  --red: #c8432f; --green: #2f8a5b;
+  --grad: #16729f;
+  --deep: #12384f;
+  --shadow: 0 14px 30px -18px rgba(28,39,51,.45);
+}
+body { font-family: Overpass, system-ui, sans-serif; color: var(--ink); line-height: 1.55; }
+::selection { background: #cde4f1; color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue-2); outline-offset: 3px; border-radius: 4px; }
+
+/* Type */
+.display { font-family: Overpass, system-ui, sans-serif; text-transform: none; font-weight: 800; letter-spacing: -.018em; line-height: 1.06; text-wrap: balance; }
+h2.display { font-size: clamp(30px, 3.9vw, 48px); margin: 14px 0 14px; }
+.lead { font-size: 18.5px; line-height: 1.55; color: var(--ink-2); max-width: 66ch; }
+.card h3, .step h3, .tile h3, .case h3 { font-weight: 800; letter-spacing: -.005em; }
+section { padding: 92px 0; }
+
+/* Section labels: a street-sign tag with a pin, same words */
+.label { padding: 5px 10px 3px 28px; font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 4px 10px -7px rgba(28,39,51,.5); }
+.label::before { left: 9px; top: 50%; width: 11px; height: 15px; margin-top: -8px; border: 0;
+  background: var(--blue); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -37 26 38'%3E%3Cpath d='M0 0C-9-12-12-17-12-23A12 12 0 0 1 12-23C12-17 9-12 0 0Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -37 26 38'%3E%3Cpath d='M0 0C-9-12-12-17-12-23A12 12 0 0 1 12-23C12-17 9-12 0 0Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+/* Buttons */
+.btn { border-radius: 6px; font-weight: 800; font-size: 15.5px; padding: 14px 22px 12px; }
+.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 10px 22px -12px rgba(22,114,159,.8); }
+.btn-primary:hover { background: var(--blue-deep); transform: translateY(-1px); }
+.btn-ghost { border: 2px solid rgba(255,255,255,.7); }
+.btn-ghost:hover { background: rgba(255,255,255,.12); }
+.preview-bar { background: #fff; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+
+/* Hero: the district map */
+.hero { background: var(--paper); color: var(--ink); padding: 72px 0 84px; }
+.hero-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .grid { grid-template-columns: 1.05fr .95fr; gap: 64px; }
+.hero-panel { background: #fff; border-radius: 8px; padding: 36px 40px 30px; box-shadow: 0 26px 50px -26px rgba(28,39,51,.5); }
+.hero .eyebrow { border: 0; background: none; padding: 0; border-radius: 0; font-size: 14px; font-weight: 700; color: var(--blue); }
+.hero h1 { font-size: clamp(38px, 4.3vw, 56px); margin: 14px 0 12px; }
+.hero p.sub { color: var(--ink-2); font-size: 18px; }
+.hero .ctas { margin-top: 24px; }
+.hero .btn-ghost { border-color: var(--blue); color: var(--blue); }
+.hero .btn-ghost:hover { background: var(--blue-soft); }
+.hero .trial-note { color: var(--ink-2); opacity: 1; font-size: 13.5px; line-height: 1.6; }
+.hero .trial-note a { color: var(--blue-deep); text-underline-offset: 3px; }
+.hero-side .vid { border-radius: 8px; border: 8px solid #fff; box-shadow: 0 26px 50px -24px rgba(28,39,51,.55); background: #fff; }
+.hero-side .vid-poster img { border-radius: 2px; }
+.hero .shot-cap { color: var(--ink-2); font-size: 13px; text-align: right; }
+.hero .shot-cap a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The five promises as stops on a route */
+.tags.route { position: relative; gap: 14px 12px; margin-top: 22px; padding-top: 4px; }
+.tags.route::before { content: ''; position: absolute; left: 10px; right: 10px; top: 21px; border-top: 3px dotted var(--blue); opacity: .55; }
+.tags.route span { position: relative; display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; color: var(--ink);
+  padding: 6px 11px 4px 8px; border-radius: 4px; background: #fff; border: 1px solid #cfd8df; box-shadow: 0 6px 12px -9px rgba(28,39,51,.6); }
+.tags.route svg { width: 12px; height: 17px; fill: var(--blue); flex: none; margin-top: -2px; }
+.tags.route span:nth-child(3) svg, .tags.route span:nth-child(4) svg { fill: var(--red); }
+.tags.route span:nth-child(5) svg { fill: var(--green); }
+
+/* Paper sections */
+.meet, .who, .retarget, .res, .demo-result, .moments { background: var(--paper); }
+.problem { padding-top: 84px; }
+
+/* Cards: map-legend cards, thin rule, tight radius */
+.card, .step, .tile, .case, .rescard, .rcard, .kpi, .pv3 > div, .l2-intro > div, .mo-card, .offer div, .leo-card, .appcard, .rsteps {
+  border-radius: 8px; border-color: var(--line); }
+.card, .step, .case, .pv3 > div { box-shadow: var(--shadow); }
+.pv3 > div { background: #fff; }
+.card h3 { font-size: 18.5px; }
+.case:hover { box-shadow: 0 18px 34px -18px rgba(28,39,51,.5); }
+.case .k { background: none; -webkit-text-fill-color: currentColor; color: var(--blue); font-weight: 800; letter-spacing: -.02em; }
+.case:nth-child(4n+2) .k { color: var(--blue-deep); }
+.stat b, .live-big b { background: none; -webkit-text-fill-color: currentColor; color: var(--blue); }
+
+/* Icons become map pins */
+.ix { width: 40px; height: 40px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: var(--blue); box-shadow: 0 6px 12px -8px rgba(22,114,159,.9); }
+.ix svg { transform: rotate(45deg); width: 20px; height: 20px; }
+.card .ix, .pv3 .ix, .wavefacts .ix, .rsteps .ix { margin-bottom: 16px; }
+.pv3 .ix { background: var(--green); }
+.pv3.bench3 .ix { background: var(--blue); }
+.ilist .ix { width: 36px; height: 36px; }
+.ilist li { font-size: 17px; align-items: flex-start; }
+.ilist li .ix { margin-top: 2px; }
+
+/* Steps: numbered stops along a dotted route */
+.steps { position: relative; gap: 22px; }
+.steps::before { content: ''; position: absolute; left: 30px; right: 30px; top: 1px; border-top: 3px dotted var(--blue); opacity: .5; }
+.step::before { background: var(--blue); border: 3px solid #fff; box-shadow: 0 4px 10px -4px rgba(28,39,51,.6); font-family: Overpass, sans-serif; font-weight: 800; }
+.step .ix { display: none; }
+.step h3 { margin-top: 14px; }
+.after-steps { font-weight: 700; color: var(--ink); }
+
+/* Meet Leo */
+.quote { border: 1px solid var(--line); border-radius: 8px; font-weight: 700; font-size: 20px; box-shadow: var(--shadow); }
+.leo-card { box-shadow: 0 26px 50px -26px rgba(28,39,51,.5); }
+.leo-card .name { font-family: Overpass, sans-serif; font-weight: 800; letter-spacing: .02em; }
+.leo-card .why { font-style: normal; }
+
+/* Replies */
+.respond-cards .card blockquote { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-style: normal; }
+.trust { border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+
+/* Dark bands: deep harbor blue, not purple */
+.getapp, .cta, .waves, .example { background: var(--deep); }
+.getapp .label, .cta .label, .waves .label, .example .label { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff !important; box-shadow: none; }
+.getapp .label::before, .cta .label::before, .waves .label::before { background: #7cc3e6; }
+.getapp li::before { background: #7cc3e6; }
+.cta .wm { opacity: .06; }
+.cta h2 { font-size: clamp(32px, 4.2vw, 52px); }
+
+/* Retargeting steps */
+.rsteps { box-shadow: var(--shadow); }
+.rsteps b { font-family: Overpass, sans-serif; font-weight: 800; text-transform: none; letter-spacing: -.01em; color: var(--ink); font-size: 21px; margin-bottom: 4px; }
+
+/* Partners */
+.partner b { font-weight: 800; letter-spacing: -.01em; }
+
+/* Video frames */
+.vid { border-radius: 8px; box-shadow: 0 26px 50px -26px rgba(28,39,51,.55); }
+.vid-play { background: var(--blue); border-radius: 6px; font-weight: 800; }
+.vid-alt a { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Footer */
+footer { background: #16212b; }
+
+/* Motion: one quiet reveal, no lift */
+.reveal { transform: none; transition: opacity .5s cubic-bezier(.16,1,.3,1); }
+
+@media (max-width: 980px) {
+  .hero { padding: 40px 0 56px; }
+  .hero .grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-panel { padding: 28px 24px 24px; }
+  .hero .shot-cap { text-align: center; }
+  .steps::before { display: none; }
+}
+@media (max-width: 600px) {
+  .hero-panel { padding: 24px 20px 20px; }
+  .tags.route::before { display: none; }
+  .tags.route span { font-size: 12.5px; }
+  section { padding: 64px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .btn-primary:hover { transform: none; } }
+.hero .eyebrow svg { width: 30px !important; height: 30px !important; padding: 5px; border-radius: 50%; background: var(--blue); box-sizing: border-box; }
+.hero .eyebrow svg g[stroke] { stroke: #fff; }
+.hero .eyebrow svg g[fill="#ffffff"] { fill: #fff; }
+.label[style*="display:block"] { display: table !important; }
+footer .bottom a { display: inline; padding: 0; }
+.vid-play { border: 0; box-shadow: 0 10px 22px -10px rgba(0,0,0,.6); }
+@media (max-width: 980px) {
+  .hero-side { display: contents; }
+  .hero-side .hero-vid { order: -2; }
+  .hero-side .shot-cap { order: -1; margin-top: -16px; }
+  .hero-side .tags.route { order: 1; margin-top: -4px; }
+}
+@media (max-width: 600px) { .hero-map g { display: none; } }
+.card .num, .split-banner h4, .wavefacts b, .live-big b, .hero .kicker, .stagebar button b { font-family: Overpass, system-ui, sans-serif; text-transform: none; font-weight: 800; letter-spacing: -.01em; }
