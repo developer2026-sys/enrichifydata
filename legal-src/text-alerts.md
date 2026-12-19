@@ -2,7 +2,7 @@
 
 Effective date: December 19, 2026.
 
-LEO by Enrichify is operated by Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038.
+LEO by Enrichify is operated by ENRICHIFY LLC, registered at 6142 East 96th Street Place, Indianapolis, Indiana 46250. LEO office: 12175 Visionary Way, Fishers, Indiana 46038.
 
 LEO can send you short text alerts about your own LEO account, so you never miss something that needs you. Texts never contain messages from teammates or customer information. They say who, what kind of item, and give a link to open LEO. LEO never sends marketing texts.
 
