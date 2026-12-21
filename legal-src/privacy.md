@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: December 1, 2026. Updated: December 19, 2026 (text alerts: mobile numbers in section 2, Twilio and text message terms in section 6; ElevenLabs added for spoken LEO Help answers in section 5; LinkedIn and TikTok data disclosures added December 17 in section 7).
+Effective date: December 21, 2026. Version 2026-12-21. Replaces the version effective December 1, 2026 (last updated December 19, 2026). This version adds team member information, records of your acceptance, X and Threads, and corrects how long we keep trial data and backups.
 
 **Update:** A revised Privacy Policy takes effect January 6, 2027. [Read the revised Privacy Policy](/legal/privacy-2027).
 
@@ -13,6 +13,10 @@ For data our business customers connect to the Service, the customer decides wha
 ## 2. What we collect
 
 **Account information.** Names, work email addresses, organization name, role, and a hashed password for each user. Locations a customer adds (business or campus name, city, state). Email addresses a customer adds to receive weekly briefings and alerts.
+
+**Team member information.** For each person a customer adds to a workspace, or lists in the LEO interview before inviting them: name, work email, job title or position, responsibilities, access level, and assigned locations. While they use LEO: tasks assigned, completed, and pushed back (including any reason they type), reminders and nudges sent and received, the days they used LEO (the last 35), whether they are online or away right now (no history is kept), which training videos they watched, and their alert and text choices. These are shown to people in the same workspace according to their access level.
+
+**Records of your agreement.** When you accept our Terms of Service, Privacy Policy, and Acceptable Use Policy, we record your name, email, organization, the version you accepted and a fingerprint of its exact text, the date and time, your IP address, and your browser.
 
 **Waitlist and trial requests.** Organization name, type, website, contact name, role, work email, optional phone, and anything you choose to tell us.
 
@@ -29,7 +33,7 @@ For data our business customers connect to the Service, the customer decides wha
 ## 3. What we never collect or keep
 
 - The text of public comments, Slack messages, code, support tickets, issues, tasks, or deals
-- Names, usernames, profile photos, emails, phone numbers, or platform user IDs of commenters or of a customer's employees
+- Names, usernames, profile photos, emails, phone numbers, or platform user IDs of commenters, or of the people who post in a customer's connected work tools
 - Direct messages or private Slack channels
 - Payment card numbers (when paid plans launch, payments will be handled by a payment processor)
 - Any data sold to third parties. We do not sell or rent personal information, and we do not use it for third-party advertising.
@@ -41,13 +45,14 @@ For data our business customers connect to the Service, the customer decides wha
 - To support customers and send service messages (account, security, trial, and policy notices)
 - To improve the Service using de-identified, aggregated data
 - To respond to waitlist and trial requests
+- To keep a record of what each person agreed to and when
 - To comply with law and enforce our Terms
 
-We do not use connected-platform data for advertising, and we do not build profiles of individual commenters or employees.
+We do not use connected-platform data for advertising, and we do not build profiles of individual commenters, or of employees from LEO Operations data.
 
 ## 5. AI processing
 
-To classify public social comments, we send the comment text, without the author's identity, to Anthropic's API. The response (topic, sentiment, request categories) is stored; the text is not. Our agreement with Anthropic does not allow it to use this data to train its models. LEO Operations does not send workplace message text to any AI provider; it uses rules that run inside our systems.
+To classify public social comments and draft suggested replies, we send the comment text, without the author's identity, to Anthropic's API. The response (topic, sentiment, request categories, and any draft) is used in the Service; the comment text is not stored. Our agreement with Anthropic does not allow it to use this data to train its models. LEO Operations does not send workplace message text to any AI provider; it uses rules that run inside our systems.
 
 When you use the LEO Help assistant, the question you type or say, and any screenshot you choose to attach, is sent through Vercel to Anthropic's API to generate an answer. We do not store the conversation or the screenshot. If an admin uploads or pastes a brand guide, its text is sent to Anthropic once to create a short brand voice profile that guides reply drafts. We keep the profile, which the admin can edit or remove in Settings, and we do not keep the document. Spoken questions are turned into text by your own browser (Chrome and Edge use Google's or Microsoft's speech service to do this). If you click Listen on an answer, the answer text (never your question) is sent to ElevenLabs, Inc. to turn it into speech. We keep the audio of that answer for up to 90 days so it can be replayed without being made again. Our agreement with ElevenLabs does not allow it to use this data to train its models.
 
@@ -157,7 +162,9 @@ LEO uses TikTok data only to provide these features to the workspace that connec
 
 ### Other platforms
 
-**Meta.** LEO reads public posts and comments on Facebook Pages and Instagram business accounts you connect, under the Meta Platform Terms. You can remove LEO in your Facebook Business Integrations settings.
+**Meta.** LEO reads public posts and comments on Facebook Pages, Instagram business accounts, and Threads profiles you connect, under the Meta Platform Terms, and posts the replies your users send. You can remove LEO in your Facebook Business Integrations settings or your Threads settings.
+
+**X.** LEO reads public replies and mentions on the X account you connect and posts the replies your users send. Text is handled the same way as other public comments: used to classify and draft, then discarded. You can remove LEO in your X settings under Security and account access, Apps and sessions.
 
 **Slack, GitHub, Zendesk, Freshdesk, Jira, Trello, Asana, Monday.com, Zoom, Salesforce.** LEO reads only the channels, repositories, ticket groups, projects, boards, and groups you select, with the permissions shown when you connect it. A workspace or organization admin can remove LEO, or revoke the API key you gave it, at any time, which stops all access.
 
@@ -167,20 +174,24 @@ Disconnecting any account in LEO deletes its stored access token and, for LEO Op
 
 | Data | Kept for |
 | --- | --- |
-| Account and user information | While the account is open, then deleted within 60 days of closure |
+| Account, user, and team member information | While the account is open, then deleted within 60 days of closure. A person removed from a workspace is deleted from it within 60 days |
+| Records of acceptance of our Terms and policies | While the account is open and for 7 years after it closes, to prove what was agreed |
 | Access tokens for connected accounts | Until disconnected or the account closes |
-| Anonymous signals and Operations timing data | While the account is open; trial accounts that do not convert are deleted 90 days after the trial ends |
+| Anonymous signals and Operations timing data | While the account is open |
+| Trial and pilot workspaces that do not become paid | Kept, with no new data collected, until the owner asks us to delete them or we close the workspace after at least 30 days' email notice to the owner. Then deleted within 60 days |
 | Waitlist and trial requests | Up to 24 months, or sooner on request |
 | Security and server logs | Up to 90 days |
-| Backups | Expire on a rolling schedule of up to 35 days |
+| Backups | Encrypted backups are kept in private storage at our hosting provider and on encrypted storage controlled by Enrichify for as long as we need them to recover the Service, which may be several years. See below |
+
+**Backups and deletion.** When we delete data at your request or after an account closes, we delete it from our live systems within the time stated above. Copies inside encrypted backups are not edited one by one. Backups are used only to recover the Service after a failure, are never used to run the Service or for any other purpose, and are accessible only to Enrichify personnel responsible for recovery. If we ever restore from a backup, we delete again any data that was deleted after that backup was made, before the restored data is used.
 
 ## 9. Security
 
-We protect data with encryption in transit (HTTPS), encryption of access tokens at rest, hashed passwords, salted one-way hashing of platform item IDs, role-based access for customer users, rate limiting, and restricted administrative access. No system is perfectly secure. If we learn of a breach affecting your personal information, we will notify you as required by law.
+We protect data with encryption in transit (HTTPS), encryption of access tokens and mobile numbers at rest, encrypted backups, hashed passwords, salted one-way hashing of platform item IDs, role-based access for customer users, optional two-step sign-in for users, rate limiting, and restricted administrative access with two-step sign-in. No system is perfectly secure. If we learn of a breach affecting your personal information, we will notify you as required by law.
 
 ## 10. Your choices and rights
 
-- **Account users** can update their information in Settings and ask us to access, correct, export, or delete their personal information at support@enrichifydata.com. We respond within 45 days.
+- **Account users and team members** can update their information in Settings and ask us to access, correct, export, or delete their personal information at support@enrichifydata.com. We respond within 45 days. If your organization added you, we may refer your request to it. We keep the record of your acceptance of our Terms as described in section 8.
 - **Briefing recipients** can unsubscribe using the link in any email or by asking the account owner.
 - **People who comment on a customer's public pages or work in a customer's tools:** LEO does not store your identity or your words, so there is no individual profile to access. Questions can go to the organization or to us.
 - **Residents of states with privacy laws** (including California, Indiana, Virginia, Colorado, and others) may have rights to know, access, correct, delete, and opt out of sale or targeted advertising. We do not sell personal information or use it for targeted advertising. We will not discriminate against anyone for exercising these rights. An authorized agent may submit a request with proof of authority.
@@ -195,7 +206,7 @@ The Service is operated in the United States, and data is stored in the United S
 
 ## 13. Changes
 
-We will post updates here with a new effective date and email account owners about material changes at least 30 days in advance.
+We will post updates here with a new effective date and version, and either email account owners about material changes at least 30 days in advance or ask each user to accept the update in the Service. Earlier versions are kept at enrichifydata.com/legal/archive.
 
 ## 14. Contact
 

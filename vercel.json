@@ -26,6 +26,14 @@
       "destination": "/legal/index.html"
     },
     {
+      "source": "/legal/archive",
+      "destination": "/legal/archive/index.html"
+    },
+    {
+      "source": "/legal/archive/:v/:doc",
+      "destination": "/legal/archive/:v/:doc.html"
+    },
+    {
       "source": "/legal/:doc",
       "destination": "/legal/:doc.html"
     },

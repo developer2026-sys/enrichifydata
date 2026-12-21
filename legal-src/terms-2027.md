@@ -1,10 +1,10 @@
 # LEO Terms of Service
 
-Effective date: January 6, 2027. Published: December 6, 2026.
+Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 21, 2026 (carries forward the changes in the version effective December 21, 2026).
 
 ## 1. Agreement
 
-These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indiana limited liability company ("Enrichify," "we," "us"), and the organization that creates a LEO account ("Customer," "you"). They govern your use of LEO by Enrichify, including the business edition, the church and nonprofit edition, LEO Operations, and related websites, emails, and support (the "Service"). The person who accepts these Terms confirms they have authority to bind the Customer. If you do not agree, do not use the Service. The Privacy Policy, Acceptable Use Policy, and, for business customers, the Data Processing Addendum are part of these Terms.
+These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indiana limited liability company ("Enrichify," "we," "us"), and the organization that creates a LEO account ("Customer," "you"). They govern your use of LEO by Enrichify, including the business edition, the church and nonprofit edition, LEO Operations, and related websites, emails, and support (the "Service"). The person who accepts these Terms confirms they have authority to bind the Customer. If you do not agree, do not use the Service. These Terms cover both use of the Service and use of the LEO pages on enrichifydata.com. The Privacy Policy, Acceptable Use Policy, and, for business customers, the Data Processing Addendum are part of these Terms.
 
 ## 2. Accounts
 
@@ -14,11 +14,15 @@ These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indian
 
 2.3 Each user login is for one named person. Logins may not be shared.
 
+2.4 **Electronic acceptance and records.** You accept these Terms, the Privacy Policy, and the Acceptable Use Policy by checking the agreement box and continuing when you sign up, accept an invitation, or are asked to accept an updated version in the Service. That acceptance is your electronic signature and has the same effect as a signed paper agreement. For each acceptance we record who accepted, the organization, the version and a fingerprint of the exact text accepted, the date and time, the IP address, and the browser. We keep an archived copy of every version at enrichifydata.com/legal/archive. Our records are evidence of what was accepted and when.
+
+2.5 **Team members.** Account owners and admins may add people to the workspace and decide their access level, locations, and responsibilities. You are responsible for the people you add, for keeping their access current, and for removing access when someone leaves.
+
 ## 3. Trials and plans
 
-3.1 We may offer a free trial (currently 30 days for the business edition and a reviewed trial for churches and nonprofits). Trial features and limits are shown in the Service and may change.
+3.1 We may offer a free trial or pilot. Its length, features, and limits are those shown in the Service or set out in a written pilot agreement, and may change. A written pilot agreement controls over this section where they differ.
 
-3.2 When a trial ends, the Service stops collecting new signals until you choose a paid plan. We will not charge you without your separate agreement to a paid plan.
+3.2 When a trial ends, the Service may stop collecting new signals until you choose a paid plan. We will not charge you without your separate agreement to a paid plan, such as a signed order form or an invoice you approve. Trial data is kept as described in the Privacy Policy.
 
 3.3 Church and nonprofit pricing is for qualifying churches and nonprofit organizations only. We may ask for proof of status and move an account that does not qualify to business pricing.
 
@@ -62,9 +66,25 @@ These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indian
 
 5.5.9 *Start date.* This section applies only to Operational Content created after you join.
 
+## 5A. Replies and other content you send through LEO
+
+5A.1 LEO can draft replies to reviews and comments using artificial intelligence and post a reply to the connected platform when a user in your workspace sends or approves it. Drafts are suggestions. LEO posts nothing without that action by your user.
+
+5A.2 You are the author and publisher of every reply, message, task note, nudge, signal share, and report your users send through the Service. You are responsible for reviewing each one before it is sent, and for its accuracy, any promise or offer it makes (for example, a refund or a discount), and its compliance with law, platform rules, and any rules of your industry. Do not use LEO to send replies that disclose private, health, or financial information about anyone.
+
+5A.3 You choose the name each connected account replies as. You may connect and reply only as brands and accounts you own or are authorized to represent.
+
+5A.4 We do not review content before your users send it and are not responsible for it. We may remove or block content that violates these Terms or the Acceptable Use Policy.
+
+## 5B. Team features, alerts, and texts
+
+5B.1 LEO shows each person's own work inside the Service to the people in your workspace who are allowed to see it, for example tasks assigned and completed, reminders and nudges, whether a teammate is online or away, and progress through training videos. You are responsible for giving your employees and users any notice required by law about these features before you add them, and for using them lawfully.
+
+5B.2 Daily briefs, alerts, reminders, and optional text messages may reach users outside working hours. Each user controls their own alerts and texts in Settings. You are responsible for any wage-and-hour duties that apply to how your employees use LEO.
+
 ## 6. Third-party platforms
 
-6.1 The Service connects to platforms operated by others, including Meta (Facebook, Instagram), Google (YouTube), Slack, GitHub, and Zendesk. Your use of those platforms is governed by their terms. We are not responsible for their availability, changes to their APIs, or their handling of data.
+6.1 The Service connects to platforms operated by others, including Meta (Facebook, Instagram, Threads), Google (Google Business Profile, YouTube), LinkedIn, TikTok, X, Slack, GitHub, Zendesk, Freshdesk, Jira, Trello, Asana, Monday.com, Zoom, Salesforce, and any platform added to the Service later. Your use of those platforms is governed by their terms. We are not responsible for their availability, changes to their APIs, or their handling of data.
 
 6.2 A platform may limit or end our access at any time, which may reduce or end features of the Service. We will make reasonable efforts to notify you.
 
@@ -81,6 +101,8 @@ These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indian
 ## 8. Intellectual property and feedback
 
 8.1 Enrichify and its licensors own the Service, including software, designs, scoring methods, prompts, signal and findings definitions, reports, documentation, Help Content, and the LEO and Enrichify names and logos, and all related intellectual property. These Terms do not transfer any ownership to you.
+
+8.3 **Trademarks.** LEO™, LEO by Enrichify™, the Leo gecko logo, and the Enrichify name and logo are trademarks of Enrichify LLC. You may not use them, or any confusingly similar name or logo, except to refer accurately to the Service, without our written permission.
 
 8.2 If you send suggestions or feedback, we may use them without restriction or payment.
 
@@ -106,7 +128,7 @@ These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indian
 
 ## 12. Indemnity
 
-12.1 You will defend and indemnify Enrichify against third-party claims arising from Customer Data, accounts you connect, your failure to give required notices or obtain required consents (including to employees), or your use of the Service in violation of these Terms or law.
+12.1 You will defend and indemnify Enrichify against third-party claims arising from Customer Data, accounts you connect, replies and other content your users send through the Service, your failure to give required notices or obtain required consents (including to employees), or your use of the Service in violation of these Terms or law.
 
 12.2 We will defend and indemnify you against third-party claims that the Service, as we provide it, infringes a U.S. patent, copyright, or trademark. This does not cover claims caused by Customer Data, combinations with things we did not provide, or use in violation of these Terms. If such a claim occurs, we may modify the Service, get you the right to keep using it, or end your subscription and refund prepaid fees for the unused term.
 
@@ -120,7 +142,7 @@ These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indian
 
 13.3 Either party may terminate for material breach not cured within 30 days of written notice. You may cancel at any time in the Service or by emailing support@enrichifydata.com.
 
-13.4 On termination your right to use the Service ends. For 30 days after termination you may request an export of your account data that we still hold. After that we delete Customer Data within 60 days, except backups that expire on their normal schedule and records we must keep by law. Sections 4.2, 4.3, 5.4, 5.5.5, 5.5.6, 8 through 12, 13.4, and 14 through 16 survive.
+13.4 On termination your right to use the Service ends. For 30 days after termination you may request an export of your account data that we still hold. After that we delete Customer Data from our live systems within 60 days, except records we must keep by law, the acceptance records in section 2.4, and encrypted backups, which are handled as described in the Privacy Policy. Sections 2.4, 4.2, 4.3, 5.4, 5.5.5, 5.5.6, 5A, 8 through 12, 13.4, and 14 through 16 survive.
 
 ## 14. Governing law and disputes
 
@@ -132,7 +154,7 @@ These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indian
 
 15.1 We may change the Service. If a change materially reduces core functionality of a paid plan, you may cancel and receive a pro-rated refund of prepaid fees.
 
-15.2 We may update these Terms. We will post the new version and, for material changes, email the account owner at least 30 days before they take effect. Continued use after the effective date means you accept the update.
+15.2 We may update these Terms. We will post the new version and, for material changes, email the account owner at least 30 days before they take effect, or ask each user to accept the update in the Service. An update takes effect for you when you accept it in the Service, or 30 days after we email the account owner, whichever comes first. Continued use after that means you accept the update. Archived versions stay available at enrichifydata.com/legal/archive.
 
 ## 16. General
 

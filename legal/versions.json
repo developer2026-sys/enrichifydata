@@ -1,0 +1,11 @@
+{
+  "versions": {
+    "2026-12-21": {
+      "terms": "13c4d3cef6d25aa6204347a7deef0aece6be80d49206920c87ea15556bb97063",
+      "privacy": "a588c60ed415230e17bfa4822c7a1def08582f24205080aa2a96d4b32d3107d3",
+      "aup": "8fda233cdfa14580cb9cc0c471bfca4742e058411bb098178af3d8a60f207769",
+      "dpa": "0f13e20f8207bdc4d96c92a0ecc3b7edd94dc8a63e21122e6ade3d79fbfa9771"
+    }
+  },
+  "current": "2026-12-21"
+}

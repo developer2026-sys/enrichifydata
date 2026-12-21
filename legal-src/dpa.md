@@ -1,6 +1,6 @@
 # LEO Data Processing Addendum
 
-Effective date: December 1, 2026.
+Effective date: December 21, 2026. Version 2026-12-21. Replaces the version effective December 1, 2026.
 
 **Update:** A revised Data Processing Addendum takes effect January 6, 2027. [Read the revised Data Processing Addendum](/legal/dpa-2027).
 
@@ -16,9 +16,9 @@ The Customer decides which accounts, channels, repositories, and ticket groups t
 | --- | --- |
 | Subject matter | Providing the LEO Service: community signals and LEO Operations |
 | Duration | The subscription term, plus the deletion period in section 9 |
-| Data subjects | Customer users; briefing recipients; people who comment on the Customer's public pages; the Customer's employees and contractors who post in selected work tools |
-| Personal information processed | User names and work emails; access tokens; public comment text and work message text, read transiently and not stored; timestamps; team or channel names |
-| Personal information stored | User names and work emails; encrypted tokens; anonymous signals and timing records with no author identity or text |
+| Data subjects | Customer users and team members; briefing recipients; people who comment on the Customer's public pages; the Customer's employees and contractors who post in selected work tools |
+| Personal information processed | User and team member names, work emails, titles, responsibilities, and locations; optional mobile numbers for text alerts; access tokens; public comment text and work message text, read transiently and not stored; timestamps; team or channel names |
+| Personal information stored | User and team member details listed above and their in-app activity (tasks, nudges, days active, online status, videos watched); encrypted mobile numbers; encrypted tokens; anonymous signals and timing records with no author identity or text |
 | Purpose | Producing aggregated signals, findings, alerts, and briefings for the Customer |
 
 ## 3. Enrichify commitments
@@ -37,21 +37,21 @@ The Customer will:
 
 ## 5. Sub-processors
 
-The Customer authorizes these sub-processors: Vercel Inc. (hosting), MongoDB, Inc. (database), Resend (email delivery), Anthropic, PBC (AI classification of public social comment text, reply drafts, help answers and brand voice profiles; not used for LEO Operations data), and ElevenLabs, Inc. (reading LEO Help answers aloud on request; receives the answer text only). Enrichify will bind each sub-processor to data protection terms at least as protective as this DPA, remain responsible for their performance, and give at least 30 days' notice by email or in-product before adding or replacing a sub-processor. The Customer may object on reasonable data protection grounds; if the parties cannot resolve it, the Customer may terminate the affected service and receive a pro-rated refund.
+The Customer authorizes these sub-processors: Vercel Inc. (hosting, application servers, and encrypted backup storage), MongoDB, Inc. (database), Resend (email delivery), Anthropic, PBC (AI classification of public social comment text, reply drafts, help answers and brand voice profiles; not used for LEO Operations data), ElevenLabs, Inc. (reading LEO Help answers aloud on request; receives the answer text only), and Twilio Inc. (delivery of text alerts to users who opt in; receives the mobile number and alert text). Enrichify will bind each sub-processor to data protection terms at least as protective as this DPA, remain responsible for their performance, and give at least 30 days' notice by email or in-product before adding or replacing a sub-processor. The Customer may object on reasonable data protection grounds; if the parties cannot resolve it, the Customer may terminate the affected service and receive a pro-rated refund.
 
 ## 6. Security measures
 
 Enrichify maintains administrative, technical, and physical safeguards appropriate to the risk, including:
 
-- Encryption in transit (TLS) and encryption of access tokens at rest (AES-256-GCM)
+- Encryption in transit (TLS) and encryption of access tokens and mobile numbers at rest (AES-256-GCM)
 - Hashed passwords and salted one-way hashing of platform item IDs
 - Data minimization by design: no storage of comment or message text, author identity, direct messages, or private channels
 - Team-level reporting with a minimum group size of 5 for LEO Operations
 - Separate databases for each edition and per-customer data isolation in every query
-- Role-based access for Customer users; least-privilege administrative access with multi-factor authentication
+- Role-based access for Customer users, with optional two-step sign-in; two-step sign-in required for the Enrichify administrative console
 - Signed and verified webhooks, rate limiting, and abuse monitoring
 - Logging of administrative and security events
-- Backups and documented recovery procedures
+- Encrypted backups, kept as described in the Privacy Policy and used only for recovery
 
 ## 7. Security incidents
 
@@ -63,7 +63,7 @@ On written request no more than once a year, Enrichify will answer a reasonable 
 
 ## 9. Deletion and return
 
-Disconnecting a tool deletes its access token and, for LEO Operations, its stored timing data. On termination, the Customer may request an export within 30 days, after which Enrichify deletes Customer personal information within 60 days, except backups that expire on schedule and data retained to comply with law.
+Disconnecting a tool deletes its access token and, for LEO Operations, its stored timing data. On termination, the Customer may request an export within 30 days, after which Enrichify deletes Customer personal information from its live systems within 60 days, except acceptance records and data retained to comply with law. Copies in encrypted backups are handled as described in the Privacy Policy: they are used only for recovery, and any restore deletes again data that was deleted after the backup was made.
 
 ## 10. Location
 

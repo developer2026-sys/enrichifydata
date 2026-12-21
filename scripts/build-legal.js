@@ -1,4 +1,7 @@
-const fs = require('fs'); const { marked } = require('marked') /* npm i marked@14 */;
+const fs = require('fs'); const crypto = require('crypto');
+// The version every user accepts. Bump it with any change to terms, privacy, aup or dpa, and set the same
+// TERMS_VERSION in the LEO app. Each version is archived once and never overwritten.
+const VERSION = '2026-12-21'; const { marked } = require('marked') /* npm i marked@14 */;
 const root = process.env.SITE_ROOT || '/home/claude/enrichifydata';
 const src = fs.readFileSync(`${root}/legal/terms.html`, 'utf8'); // terms.html holds one clean copy of the legal styles
 const baseStyle = src.match(/<style>[\s\S]*?<\/style>/)[0];
@@ -49,6 +52,28 @@ for (const [k, t] of next.slice(0, 3)) {
   const html = marked.parse(md).replace(/<p>Effective date:/, '<p class="eff">Effective date:');
   fs.writeFileSync(`${root}/legal/${k}.html`, page(`LEO ${t} (effective January 6, 2027)`, html, k).replace(nav(k), nav(k, next)));
 }
-const idx = `<h1>LEO legal</h1><p class="eff">Effective December 1, 2026.</p><p>These documents govern use of LEO by Enrichify, operated by Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038. Questions go to <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>.</p><ul>${docs.map(([d, t]) => `<li><a href="/legal/${d}">${t}</a></li>`).join('')}</ul>`;
+const idx = `<h1>LEO legal</h1><p class="eff">Version ${VERSION}, effective December 21, 2026. <a href="/legal/archive">Earlier versions</a>.</p><p>These documents govern use of LEO by Enrichify, operated by Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038. Questions go to <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>.</p><ul>${docs.map(([d, t]) => `<li><a href="/legal/${d}">${t}</a></li>`).join('')}</ul>`;
 fs.writeFileSync(`${root}/legal/index.html`, page('LEO Legal', idx, ''));
 console.log('built', fs.readdirSync(`${root}/legal`));
+
+// ---------- Archive: the exact text of each accepted version, with a fingerprint (sha256 of the source) ----------
+const archived = ['terms', 'privacy', 'aup', 'dpa'];
+const manPath = `${root}/legal/versions.json`;
+const man = fs.existsSync(manPath) ? JSON.parse(fs.readFileSync(manPath, 'utf8')) : { versions: {} };
+const fp = Object.fromEntries(archived.map((k) => [k, crypto.createHash('sha256').update(fs.readFileSync(`${root}/legal-src/${k}.md`)).digest('hex')]));
+const dir = `${root}/legal/archive/${VERSION}`;
+if (man.versions[VERSION]) {
+  for (const k of archived) if (man.versions[VERSION][k] !== fp[k]) throw new Error(`${k} changed but version ${VERSION} is already archived: bump VERSION`);
+} else {
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [k, t] of docs.filter(([d]) => archived.includes(d))) {
+    fs.copyFileSync(`${root}/legal-src/${k}.md`, `${dir}/${k}.md`);
+    fs.writeFileSync(`${dir}/${k}.html`, fs.readFileSync(`${root}/legal/${k}.html`, 'utf8').replace('<span class="label">Legal</span>', `<span class="label">Legal archive: version ${VERSION}</span>`));
+  }
+  man.versions[VERSION] = fp;
+}
+man.current = VERSION;
+fs.writeFileSync(manPath, JSON.stringify(man, null, 2) + '\n');
+const arch = Object.keys(man.versions).sort().reverse().map((v) => `<h2>Version ${v}${v === VERSION ? ' (current)' : ''}</h2><ul>${archived.map((k) => `<li><a href="/legal/archive/${v}/${k}">${Object.fromEntries(docs)[k]}</a> <span class="eff">sha256 ${man.versions[v][k]}</span></li>`).join('')}</ul>`).join('');
+fs.writeFileSync(`${root}/legal/archive/index.html`, page('LEO Legal Archive', `<h1>LEO legal archive</h1><p>Every version of the LEO Terms of Service, Privacy Policy, Acceptable Use Policy and Data Processing Addendum that users have accepted. Each fingerprint is the SHA-256 of that document's source text, and LEO stores it with every acceptance.</p>${arch}`, ''));
+console.log('archived', VERSION, fp);

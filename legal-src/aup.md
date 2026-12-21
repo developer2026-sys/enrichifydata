@@ -1,8 +1,8 @@
 # LEO Acceptable Use Policy
 
-Effective date: December 1, 2026.
+Effective date: December 21, 2026. Version 2026-12-21. Replaces the version effective December 1, 2026.
 
-LEO exists to help organizations hear their communities and remove bottlenecks from their work. It is built so it cannot identify or watch individuals, and this policy keeps it that way. It is part of the LEO Terms of Service.
+LEO exists to help organizations hear their communities, answer them, and remove bottlenecks from their work. It is built so it cannot identify commenters or watch individual employees through their work tools, and this policy keeps it that way. It is part of the LEO Terms of Service.
 
 ## 1. No surveillance of individuals
 
@@ -10,7 +10,8 @@ You may not use LEO, or any output from it, to:
 
 - Identify, track, profile, or evaluate a specific person, including a commenter, customer, employee, or contractor
 - Attempt to re-identify anonymous signals or team-level results, for example by narrowing filters, connecting a channel with only one or two members, or combining LEO output with other data
-- Discipline, rank, terminate, or make any employment decision about an individual based on LEO output
+- Discipline, rank, terminate, or make any employment decision about an individual based on LEO signals or LEO Operations results
+- Use LEO's team features (tasks, nudges, online status, activity, training progress) as the only basis for disciplining or terminating anyone
 - Monitor, discourage, or interfere with union organizing or other activity protected by labor law
 - Monitor channels or groups intended for personal, medical, religious, or union discussion
 
@@ -20,7 +21,10 @@ You may not:
 
 - Connect accounts, workspaces, repositories, or helpdesks you do not own or are not authorized to connect
 - Use LEO Operations without giving employees any notice required by law
-- Use LEO in violation of the terms of Meta, Google or YouTube, Slack, GitHub, Zendesk, or any connected platform
+- Use LEO in violation of the terms of Meta, Google, YouTube, LinkedIn, TikTok, X, Slack, GitHub, Zendesk, or any other connected platform
+- Send replies that are false, misleading, defamatory, or that disclose anyone's private, health, or financial information
+- Reply as, or connect, a brand or account you do not own or are not authorized to represent
+- Add a mobile number for text alerts that is not your own
 - Use LEO to discriminate against anyone based on a protected characteristic, or to make decisions about credit, housing, insurance, education, or employment eligibility
 - Use LEO to harass, threaten, or retaliate against anyone
 
