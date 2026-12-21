@@ -1,6 +1,6 @@
 # LEO Data Processing Addendum
 
-Effective date: December 21, 2026. Version 2026-12-21. Replaces the version effective December 1, 2026.
+Effective date: December 21, 2026. Version 2026-12-21-2. Replaces version 2026-12-21 (backups, training, and development) and the version effective December 1, 2026.
 
 **Update:** A revised Data Processing Addendum takes effect January 6, 2027. [Read the revised Data Processing Addendum](/legal/dpa-2027).
 
@@ -23,7 +23,11 @@ The Customer decides which accounts, channels, repositories, and ticket groups t
 
 ## 3. Enrichify commitments
 
-Enrichify will: (a) process personal information only to provide the Service and as instructed; (b) not sell or share it, or use it for targeted advertising or outside the direct business relationship; (c) not combine it with data from other customers or sources except to create de-identified aggregates; (d) not attempt to re-identify de-identified data; (e) ensure staff with access are bound by confidentiality; (f) notify the Customer if it believes an instruction violates law or it can no longer meet its obligations; and (g) help the Customer respond to data subject requests and regulator inquiries, considering the nature of the processing.
+Enrichify will: (a) process personal information only to provide the Service and as instructed; (b) not sell or share it, or use it for targeted advertising or outside the direct business relationship; (c) not combine it with data from other customers or sources except to create de-identified data as permitted in section 3A; (d) not attempt to re-identify de-identified data; (e) ensure staff with access are bound by confidentiality; (f) notify the Customer if it believes an instruction violates law or it can no longer meet its obligations; and (g) help the Customer respond to data subject requests and regulator inquiries, considering the nature of the processing.
+
+## 3A. Backups, training, and development
+
+The Customer instructs and permits Enrichify to keep backup copies of Customer personal information, including after deletion from live systems and after termination, and to use them (a) to recover the Service and (b) to develop, test, and improve the Service and train and evaluate Enrichify's own software and models. Before using a copy under (b), Enrichify removes direct identifiers (names, email addresses, phone numbers, and similar) so the data is de-identified, publicly commits not to re-identify it, and contractually bars anyone it works with from re-identifying it. Data received from Google (including YouTube and Google Business Profile), LinkedIn, TikTok, Meta (Facebook, Instagram, Threads), X, or a connected work tool, and signals derived from it, is not used to train any artificial intelligence or machine learning model. Backup copies are not sold, licensed, or disclosed except to sub-processors that store them.
 
 ## 4. Customer duties
 
@@ -51,7 +55,7 @@ Enrichify maintains administrative, technical, and physical safeguards appropria
 - Role-based access for Customer users, with optional two-step sign-in; two-step sign-in required for the Enrichify administrative console
 - Signed and verified webhooks, rate limiting, and abuse monitoring
 - Logging of administrative and security events
-- Encrypted backups, kept as described in the Privacy Policy and used only for recovery
+- Encrypted backups, kept and used as described in section 3A and the Privacy Policy
 
 ## 7. Security incidents
 
@@ -63,7 +67,7 @@ On written request no more than once a year, Enrichify will answer a reasonable 
 
 ## 9. Deletion and return
 
-Disconnecting a tool deletes its access token and, for LEO Operations, its stored timing data. On termination, the Customer may request an export within 30 days, after which Enrichify deletes Customer personal information from its live systems within 60 days, except acceptance records and data retained to comply with law. Copies in encrypted backups are handled as described in the Privacy Policy: they are used only for recovery, and any restore deletes again data that was deleted after the backup was made.
+Disconnecting a tool deletes its access token and, for LEO Operations, its stored timing data. On termination, the Customer may request an export within 30 days, after which Enrichify deletes Customer personal information from its live systems within 60 days, except acceptance records and data retained to comply with law. Backup copies are kept and used as described in section 3A; any restore deletes again, before the Service uses it, data that was deleted after the backup was made.
 
 ## 10. Location
 

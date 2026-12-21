@@ -5,7 +5,13 @@
       "privacy": "a588c60ed415230e17bfa4822c7a1def08582f24205080aa2a96d4b32d3107d3",
       "aup": "8fda233cdfa14580cb9cc0c471bfca4742e058411bb098178af3d8a60f207769",
       "dpa": "0f13e20f8207bdc4d96c92a0ecc3b7edd94dc8a63e21122e6ade3d79fbfa9771"
+    },
+    "2026-12-21-2": {
+      "terms": "0dbb8c6387e261bbc751dcbc9143e1404c355170673ae3e7788ae4ebccfa4129",
+      "privacy": "2cabef2fb12c1644eebf2e8fbaea8510c9c79153972cfb9f701c1f3e0a5bfdc9",
+      "aup": "3ebe099c0fa848ed4c8d3e015e550ebc26bed67a0b299c618e1513b20818beb8",
+      "dpa": "7b9b65b507df9789dfe3ce9eaa76af7a11db0bc60eeb2fc69fd7aa8f7cf53b4f"
     }
   },
-  "current": "2026-12-21"
+  "current": "2026-12-21-2"
 }

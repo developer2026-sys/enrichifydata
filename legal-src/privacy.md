@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: December 21, 2026. Version 2026-12-21. Replaces the version effective December 1, 2026 (last updated December 19, 2026). This version adds team member information, records of your acceptance, X and Threads, and corrects how long we keep trial data and backups.
+Effective date: December 21, 2026. Version 2026-12-21-2. Replaces version 2026-12-21 (backups, training, and development) and the version effective December 1, 2026 (last updated December 19, 2026). This version adds team member information, records of your acceptance, X and Threads, and corrects how long we keep trial data and backups.
 
 **Update:** A revised Privacy Policy takes effect January 6, 2027. [Read the revised Privacy Policy](/legal/privacy-2027).
 
@@ -44,6 +44,7 @@ For data our business customers connect to the Service, the customer decides wha
 - To secure the Service: authenticate users, prevent abuse, enforce rate limits, investigate incidents
 - To support customers and send service messages (account, security, trial, and policy notices)
 - To improve the Service using de-identified, aggregated data
+- To develop, test, and train Enrichify's own software and models using backup copies with direct identifiers removed (see Backups in section 8)
 - To respond to waitlist and trial requests
 - To keep a record of what each person agreed to and when
 - To comply with law and enforce our Terms
@@ -181,9 +182,14 @@ Disconnecting any account in LEO deletes its stored access token and, for LEO Op
 | Trial and pilot workspaces that do not become paid | Kept, with no new data collected, until the owner asks us to delete them or we close the workspace after at least 30 days' email notice to the owner. Then deleted within 60 days |
 | Waitlist and trial requests | Up to 24 months, or sooner on request |
 | Security and server logs | Up to 90 days |
-| Backups | Encrypted backups are kept in private storage at our hosting provider and on encrypted storage controlled by Enrichify for as long as we need them to recover the Service, which may be several years. See below |
+| Backups | Encrypted backups are kept in private storage at our hosting provider and on encrypted storage controlled by Enrichify. We keep backup copies, including of trial workspaces and closed accounts, for as long as we need them for recovery, training, and development, which may be indefinitely. See below |
 
-**Backups and deletion.** When we delete data at your request or after an account closes, we delete it from our live systems within the time stated above. Copies inside encrypted backups are not edited one by one. Backups are used only to recover the Service after a failure, are never used to run the Service or for any other purpose, and are accessible only to Enrichify personnel responsible for recovery. If we ever restore from a backup, we delete again any data that was deleted after that backup was made, before the restored data is used.
+**Backups and deletion.** When we delete data at your request or after an account closes, we delete it from our live systems within the time stated above. Copies inside encrypted backups are not edited one by one, and we keep a backup copy of your data even after it is deleted from our live systems. We use backup copies for two purposes:
+
+- **Recovery.** To restore the Service after a failure. If we ever restore from a backup, we delete again any data that was deleted after that backup was made, before the restored data is used to run the Service.
+- **Training and development.** To develop, test, and improve the Service and to train and evaluate Enrichify's own software and models. Before a copy is used for this, we remove names, email addresses, phone numbers, and other direct identifiers, and we do not try to identify anyone from it. Data we receive from Google (including YouTube and Google Business Profile), LinkedIn, TikTok, Meta (Facebook, Instagram, Threads), X, or a connected work tool, and signals derived from it, is never used to train any artificial intelligence or machine learning model; it is used only to test and fix the features that use it.
+
+Backup copies are not sold, licensed, or given to anyone else, except service providers that store them for us, and only Enrichify personnel who need them can open them.
 
 ## 9. Security
 

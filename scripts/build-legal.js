@@ -1,7 +1,7 @@
 const fs = require('fs'); const crypto = require('crypto');
 // The version every user accepts. Bump it with any change to terms, privacy, aup or dpa, and set the same
 // TERMS_VERSION in the LEO app. Each version is archived once and never overwritten.
-const VERSION = '2026-12-21'; const { marked } = require('marked') /* npm i marked@14 */;
+const VERSION = '2026-12-21-2'; const { marked } = require('marked') /* npm i marked@14 */;
 const root = process.env.SITE_ROOT || '/home/claude/enrichifydata';
 const src = fs.readFileSync(`${root}/legal/terms.html`, 'utf8'); // terms.html holds one clean copy of the legal styles
 const baseStyle = src.match(/<style>[\s\S]*?<\/style>/)[0];

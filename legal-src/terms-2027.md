@@ -38,13 +38,15 @@ These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indian
 
 ## 5. Your data and connected accounts
 
-5.1 **Customer Data** means data you or your connected accounts provide to the Service. As between the parties, you own Customer Data. You grant us a worldwide, limited license to host, process, transmit, and display Customer Data only to provide, secure, and improve the Service, as described in the Privacy Policy and Data Processing Addendum. If you join the Operational Data Program in section 5.5, you also grant the license in section 5.5.5.
+5.1 **Customer Data** means data you or your connected accounts provide to the Service. As between the parties, you own Customer Data. You grant us a worldwide, limited license to host, process, transmit, and display Customer Data to provide, secure, and improve the Service, and to keep backup copies of it and use them for training and development as described in section 5.6, all as described in the Privacy Policy and Data Processing Addendum. If you join the Operational Data Program in section 5.5, you also grant the license in section 5.5.5.
 
 5.2 You may connect only accounts you own or are authorized to connect (for example, your organization's Facebook Pages, YouTube channels, Slack workspace, GitHub organization, or Zendesk account). You confirm you have all rights, permissions, and notices required for us to access them, including any notice required to your employees or users.
 
 5.3 By design, LEO does not store the identity of the authors of public comments or workplace messages. LEO does not store the text of public comments. LEO stores the text of workplace content only for customers who join the Operational Data Program, only from Eligible Sources, and only after anonymizing it as described in section 5.5. You agree not to use the Service to identify, track, or evaluate individual people.
 
 5.4 **Aggregated Data.** We may create de-identified, aggregated statistics from use of the Service that do not identify you or any person, and use them to operate and improve the Service and for benchmarking. We will not disclose Aggregated Data in a way that identifies you.
+
+5.6 **Backups, training, and development.** We keep backup copies of Customer Data and account data, including data from trial and pilot workspaces and from accounts that have closed. You agree that we may use those copies to develop, test, and improve the Service and to train and evaluate Enrichify's own software and models. Before we use a copy for training or development, we remove names, email addresses, phone numbers, and other direct identifiers. We do not sell or license backup copies or give them to anyone else, except service providers that store them for us. Data we receive from Google (including YouTube and Google Business Profile), LinkedIn, TikTok, Meta (Facebook, Instagram, Threads), X, or a connected work tool, and signals derived from that data, is not used to train any artificial intelligence or machine learning model; it is used in development only to test and fix the features that use it. This section does not change the Operational Data Program, which stays optional.
 
 5.5 **Operational Data Program.**
 
@@ -142,7 +144,7 @@ These Terms of Service ("Terms") are a contract between Enrichify LLC, an Indian
 
 13.3 Either party may terminate for material breach not cured within 30 days of written notice. You may cancel at any time in the Service or by emailing support@enrichifydata.com.
 
-13.4 On termination your right to use the Service ends. For 30 days after termination you may request an export of your account data that we still hold. After that we delete Customer Data from our live systems within 60 days, except records we must keep by law, the acceptance records in section 2.4, and encrypted backups, which are handled as described in the Privacy Policy. Sections 2.4, 4.2, 4.3, 5.4, 5.5.5, 5.5.6, 5A, 8 through 12, 13.4, and 14 through 16 survive.
+13.4 On termination your right to use the Service ends. For 30 days after termination you may request an export of your account data that we still hold. After that we delete Customer Data from our live systems within 60 days, except records we must keep by law, the acceptance records in section 2.4, and backup copies, which we keep and use as described in section 5.6 and the Privacy Policy. Sections 2.4, 4.2, 4.3, 5.4, 5.6, 5.5.5, 5.5.6, 5A, 8 through 12, 13.4, and 14 through 16 survive.
 
 ## 14. Governing law and disputes
 
