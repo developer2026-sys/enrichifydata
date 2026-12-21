@@ -73,12 +73,30 @@
   .iv-loc { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 4px 8px; border: 1px solid #cfd8df; border-radius: 4px; background: #fff; font-weight: 700; font-size: 14px; }
   .iv-loc small { font-weight: 400; color: var(--muted); }
   .iv-loc svg { width: 11px; height: 15px; fill: var(--blue); }
-  .iv-row { display: grid; grid-template-columns: 1.1fr 1.3fr 1.1fr 1.3fr 1fr 1fr 34px; gap: 8px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+  .iv-row { display: grid; grid-template-columns: 1fr 1.25fr 1fr 1.15fr .95fr 1.55fr 34px; gap: 8px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
   .iv-row.head { border-top: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-2); padding-bottom: 2px; }
   .iv-row input, .iv-row select, .iv-add input { margin-top: 0; font-size: 14px; padding: 9px 10px; }
   .iv-row .sug { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
   .iv-row .bad { grid-column: 1 / -1; font-size: 13px; color: #b83a3a; font-weight: 700; }
   .iv-row .sent { grid-column: 1 / -1; font-size: 13px; color: #1f8a5b; font-weight: 700; }
+  .iv-tray { position: sticky; top: 0; z-index: 5; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 6px 16px #0b16260f; }
+  .iv-tray-h { font-size: 13.5px; color: var(--ink-2); margin-bottom: 8px; }
+  #ivTrayNote { color: #8a5a00; font-weight: 700; }
+  .iv-tray-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .iv-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px 4px 7px; border: 1px dashed #b9c6d2; border-radius: 4px; background: #fff; font-weight: 700; font-size: 13px; line-height: 1.2; }
+  .iv-chip svg { width: 9px; height: 13px; fill: var(--blue); flex: none; }
+  .iv-tray .iv-chip { cursor: grab; user-select: none; }
+  .iv-tray .iv-chip.has { border-style: solid; border-color: #9fcbb3; background: #f1faf5; }
+  .iv-tray .iv-chip.picked { outline: 3px solid var(--blue); outline-offset: 1px; }
+  .iv-chip.on { border-style: solid; background: #eef6fc; border-color: #9cc8f0; }
+  .iv-chip button { border: 0; background: none; padding: 0 0 0 2px; font-size: 16px; line-height: 1; color: var(--muted); cursor: pointer; }
+  .iv-drop { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-height: 40px; padding: 5px; border: 1px dashed #cfd8df; border-radius: 4px; }
+  .iv-drop .iv-all { font-size: 13px; color: var(--muted); padding: 0 4px; }
+  .iv-drop select { width: auto; flex: 1 1 120px; font-size: 13px; padding: 5px 6px; }
+  .iv-dragging .iv-row[data-i] .iv-drop { border-color: var(--blue); background: #f5fafe; }
+  .iv-row.over { background: #eaf4fd; box-shadow: inset 4px 0 0 var(--blue); }
+  .iv-row.flash { animation: ivflash .7s ease-out; }
+  @keyframes ivflash { from { background: #dff1e7; } to { background: transparent; } }
   .iv-x { border: 0; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; padding: 8px 4px; }
   .iv-add { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 8px; margin-top: 12px; }
   .iv-bar { position: sticky; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -10px 24px -18px rgba(28,39,51,.5); }
@@ -141,7 +159,8 @@
   <h2 class="display">Your people.</h2>
   <p class="lead">Leo suggests each person's access from their title, starting with the least access that fits. Executives start as Viewers, which are free. Leo never makes anyone an Admin on its own: choose it yourself if someone needs billing and settings.</p>
   <div class="iv-card">
-    <div class="iv-row head"><span>Name</span><span>Work email</span><span>Title</span><span>What they're responsible for</span><span>Access</span><span>Location they run</span><span></span></div>
+    <div class="iv-tray" id="ivTray" hidden><div class="iv-tray-h"><b>Your locations.</b> Drag a location onto a person, or tap it and then tap the person. A person can run more than one. <span id="ivTrayNote"></span></div><div class="iv-tray-chips" id="ivTrayChips"></div></div>
+    <div class="iv-row head"><span>Name</span><span>Work email</span><span>Title</span><span>What they're responsible for</span><span>Access</span><span>Locations they run</span><span></span></div>
     <div id="ivRows"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
       <button class="btn btn-ghost" type="button" id="ivAdd">Add a person</button>

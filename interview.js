@@ -28,8 +28,36 @@
   function drawLocs() {
     $('ivLocs').innerHTML = state.locations.length ? state.locations.map(function (l) { return '<span class="iv-loc">' + pin + esc(l.name) + (l.storeNumber ? ' <small>#' + esc(l.storeNumber) + '</small>' : '') + (l.city ? ' <small>' + esc(l.city) + (l.state ? ', ' + esc(l.state) : '') + '</small>' : '') + '</span>'; }).join('') : '<span class="iv-note">No locations yet. Add your first one below.</span>';
   }
-  function locOptions(sel) {
-    return '<option value="">All locations</option>' + state.locations.map(function (l) { return '<option value="' + esc(l.id) + '"' + (sel === l.id ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('');
+  var locById = function (id) { return state.locations.find(function (l) { return l.id === id; }); };
+  var locLabel = function (l) { return (l.storeNumber ? l.storeNumber + ' ' : '') + l.name; };
+  // Each person's locations: a drop zone for store chips dragged from the tray, with a menu for keyboard and touch.
+  function dropHtml(p, i) {
+    var mine = (p.locations || []).filter(locById);
+    var chips = mine.map(function (id) { var l = locById(id); return '<span class="iv-chip on">' + pin + esc(locLabel(l)) + (p.invited ? '' : '<button type="button" data-unloc="' + i + '|' + esc(id) + '" aria-label="Remove ' + esc(l.name) + '">&times;</button>') + '</span>'; }).join('');
+    var left = state.locations.filter(function (l) { return mine.indexOf(l.id) < 0; });
+    var menu = p.invited || !left.length ? '' : '<select data-addloc="' + i + '" aria-label="Add a location for this person"><option value="">+ Add a location</option>' + left.map(function (l) { return '<option value="' + esc(l.id) + '">' + esc(locLabel(l)) + '</option>'; }).join('') + '</select>';
+    return '<div class="iv-drop' + (mine.length ? '' : ' empty') + '" data-drop="' + i + '">' + (chips || '<span class="iv-all">All locations</span>') + menu + '</div>';
+  }
+  // The tray: every location as a chip to drag onto a person. Locations nobody runs yet are flagged.
+  function drawTray() {
+    var tray = $('ivTray'); if (!tray) return;
+    if (!state.locations.length) { tray.hidden = true; return; }
+    tray.hidden = false;
+    var hd = document.querySelector('header'); tray.style.top = (hd ? hd.offsetHeight : 0) + 'px'; // stays in view below the site header
+    var used = {}; rows.forEach(function (p) { (p.locations || []).forEach(function (id) { used[id] = (used[id] || 0) + 1; }); });
+    var open = state.locations.filter(function (l) { return !used[l.id]; }).length;
+    $('ivTrayChips').innerHTML = state.locations.map(function (l) {
+      return '<span class="iv-chip' + (used[l.id] ? ' has' : '') + (picked === l.id ? ' picked' : '') + '" draggable="true" data-loc="' + esc(l.id) + '" title="' + (used[l.id] ? used[l.id] + (used[l.id] === 1 ? ' person' : ' people') : 'No one yet') + '">' + pin + esc(locLabel(l)) + '</span>';
+    }).join('');
+    $('ivTrayNote').textContent = open ? open + (open === 1 ? ' location has' : ' locations have') + ' no one yet.' : 'Every location has someone.';
+  }
+  var picked = null; // tap a chip, then tap a person: the same as dragging, for phones and tablets
+  function addLoc(i, id) {
+    var p = rows[i]; if (!p || p.invited || !locById(id)) return;
+    p.locations = p.locations || [];
+    if (p.locations.indexOf(id) < 0) p.locations.push(id);
+    picked = null; drawRows(); soon();
+    var r = $('ivRows').querySelector('[data-i="' + i + '"]'); if (r) { r.classList.add('flash'); setTimeout(function () { r.classList.remove('flash'); }, 700); }
   }
   function rowHtml(p, i) {
     var dis = p.invited ? ' disabled' : '';
@@ -41,13 +69,14 @@
       '<input data-f="owns" value="' + esc(p.owns) + '" placeholder="Optional: what they own" maxlength="160" aria-label="What they are responsible for"' + dis + '>' +
       '<span><select data-f="role" aria-label="Access"' + dis + '>' + LEVELS.map(function (l) { return '<option value="' + l[0] + '"' + (p.role === l[0] ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select>' +
         (p.title && !p.invited ? '<span class="sug">' + (p.role === sug ? 'Leo suggests this' : 'Leo suggests ' + esc(LABEL[sug])) + '</span>' : '') + '</span>' +
-      '<select data-f="loc" aria-label="Location they run"' + dis + '>' + locOptions((p.locations || [])[0] || '') + '</select>' +
+      dropHtml(p, i) +
       (p.invited ? '<span></span>' : '<button type="button" class="iv-x" data-x="' + i + '" aria-label="Remove this person" title="Remove">&times;</button>') +
       (p.invited ? '<span class="sent">Invited. They have their sign-in email.</span>' : p.problem ? '<span class="bad">' + esc(p.problem) + '</span>' : '') +
       '</div>';
   }
   function drawRows() {
     $('ivRows').innerHTML = rows.length ? rows.map(rowHtml).join('') : '<p class="iv-note" style="margin:10px 0 0">No one yet. Add a person, or paste a list.</p>';
+    drawTray();
   }
   function status() {
     var pending = rows.filter(function (p) { return !p.invited && (p.name || p.email); });
@@ -76,14 +105,30 @@
 
   $('ivRows').addEventListener('input', function (e) {
     var row = e.target.closest('.iv-row'); if (!row) return; var p = rows[Number(row.dataset.i)]; var f = e.target.dataset.f;
-    if (f === 'loc') p.locations = e.target.value ? [e.target.value] : [];
-    else if (f === 'role') { p.role = e.target.value; p.touched = true; }
+    if (!f) return;
+    if (f === 'role') { p.role = e.target.value; p.touched = true; }
     else p[f] = e.target.value;
     if (f === 'title' && !p.touched) { p.role = suggest(p.title); row.querySelector('[data-f="role"]').value = p.role; }
     if (f === 'title' || f === 'role') { var s = row.querySelector('.sug'); var sug = suggest(p.title); if (s) s.textContent = p.role === sug ? 'Leo suggests this' : 'Leo suggests ' + LABEL[sug]; }
     soon();
   });
-  $('ivRows').addEventListener('click', function (e) { var x = e.target.closest('[data-x]'); if (!x) return; rows.splice(Number(x.dataset.x), 1); drawRows(); soon(); });
+  $('ivRows').addEventListener('click', function (e) {
+    var u = e.target.closest('[data-unloc]');
+    if (u) { var k = u.dataset.unloc.split('|'); var p = rows[Number(k[0])]; p.locations = (p.locations || []).filter(function (id) { return id !== k[1]; }); drawRows(); soon(); return; }
+    var d = e.target.closest('[data-drop]'); if (d && picked && !e.target.closest('select')) { addLoc(Number(d.dataset.drop), picked); return; }
+    var x = e.target.closest('[data-x]'); if (!x) return; rows.splice(Number(x.dataset.x), 1); drawRows(); soon();
+  });
+  $('ivRows').addEventListener('change', function (e) { var a = e.target.closest('[data-addloc]'); if (a && a.value) addLoc(Number(a.dataset.addloc), a.value); });
+  // Drag a location from the tray onto anywhere in a person's row.
+  var tray = $('ivTrayChips');
+  var el = function (e) { var t = e.target; return t && t.nodeType === 1 ? t : t && t.parentElement; }; // drag events can target a text node
+  tray.addEventListener('dragstart', function (e) { var c = el(e) && el(e).closest('[data-loc]'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.loc); e.dataTransfer.effectAllowed = 'copy'; document.body.classList.add('iv-dragging'); });
+  tray.addEventListener('dragend', function () { document.body.classList.remove('iv-dragging'); $('ivRows').querySelectorAll('.over').forEach(function (r) { r.classList.remove('over'); }); });
+  tray.addEventListener('click', function (e) { var c = el(e) && el(e).closest('[data-loc]'); if (!c) return; picked = picked === c.dataset.loc ? null : c.dataset.loc; drawTray(); });
+  var rowOf = function (e) { var t = el(e); var r = t && t.closest('.iv-row[data-i]'); return r && !rows[Number(r.dataset.i)].invited ? r : null; };
+  $('ivRows').addEventListener('dragover', function (e) { var r = rowOf(e); if (!r) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; $('ivRows').querySelectorAll('.over').forEach(function (x) { if (x !== r) x.classList.remove('over'); }); r.classList.add('over'); });
+  $('ivRows').addEventListener('dragleave', function (e) { var r = rowOf(e); if (r && !r.contains(e.relatedTarget)) r.classList.remove('over'); });
+  $('ivRows').addEventListener('drop', function (e) { var r = rowOf(e); if (!r) return; e.preventDefault(); r.classList.remove('over'); document.body.classList.remove('iv-dragging'); addLoc(Number(r.dataset.i), e.dataTransfer.getData('text/plain')); });
   $('ivAdd').onclick = function () { rows.push({ id: newId(), name: '', email: '', title: '', owns: '', role: 'responder', locations: [] }); drawRows(); var r = $('ivRows').lastElementChild; if (r) r.querySelector('input').focus(); status(); };
   $('ivPasteBtn').onclick = function () { $('ivPaste').hidden = !$('ivPaste').hidden; };
   $('ivPasteAdd').onclick = function () {
