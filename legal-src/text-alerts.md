@@ -18,7 +18,7 @@ You choose each one. Depending on your role, the choices are:
 - An Operations signal (business edition)
 - People waiting on a reply
 
-Example: "LEO: [teammate first name] nudged you. See what it is: https://www.enrichifydata.com/leo/"
+Example: "LEO by Enrichify: [teammate first name] nudged you. See what it is: https://www.enrichifydata.com/leo/ Reply STOP to opt out."
 
 ## How to opt in
 
