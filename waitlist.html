@@ -68,6 +68,11 @@
   @media (min-width:861px) { #apply > div:first-child { position:sticky; top:96px; } }
   @media (max-width:520px) { header .btn { padding:10px 14px; font-size:14px; white-space:nowrap; } header img { height:32px; } }
   .gate { max-width:640px; }
+  .ts-help { margin-top:12px; display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+  .ts-help .btn-ghost-dark { border:1.5px solid var(--blue); color:var(--blue); background:#fff; padding:12px 20px; }
+  .ts-inapp { background:#fff7e6; border:1px solid #f0d9a8; border-radius:12px; padding:12px 14px; font-size:14.5px; color:var(--ink-2); line-height:1.5; }
+  .ts-inapp b { color:var(--ink); }
+  .ts-inapp button { margin-top:8px; font:inherit; font-size:14px; font-weight:700; color:var(--blue); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
   .seats { width:100%; }
   .pop { position:fixed; inset:0; z-index:50; background:rgba(18,56,79,.55); display:grid; place-items:center; padding:20px; }
   .pop-card { background:#fff; border-radius:18px; padding:32px 28px 24px; max-width:440px; width:100%; text-align:center; box-shadow:0 30px 70px rgba(18,56,79,.35); }
@@ -160,6 +165,10 @@
       <div id="ts"></div>
       <button class="btn btn-primary" type="button" id="go" disabled>Continue to the application</button>
       <div class="msg" id="gmsg" role="status"></div>
+      <div class="ts-help" id="tsHelp" hidden>
+        <button class="btn btn-ghost-dark" type="button" id="tsRetry">Try the check again</button>
+        <div class="ts-inapp" id="tsInApp" hidden><b>Opened this from Facebook or Instagram?</b> Their built-in browser can block this check. Tap the <b>three dots</b> at the top right, choose <b>Open in browser</b> (or Open in external browser), and apply from there.<br><button type="button" id="tsCopy">Copy this page's link</button></div>
+      </div>
       <p class="ts-note" id="tsNote" hidden>This check is run by Cloudflare. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a> applies to it.</p>
     </div>
     <p class="biz">A church or nonprofit? Leo has its own ministry program. <a href="/churches">Request a ministry trial</a></p>
@@ -244,14 +253,40 @@
   var open = function () { gate.hidden = true; apply.hidden = false; document.getElementById('join').scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { document.getElementById('applyH').focus({ preventScroll: true }); }, 400); };
   var back = function (t) { apply.hidden = true; gate.hidden = false; pass = null; token = null; go.disabled = true; if (window.turnstile && widget !== null) turnstile.reset(widget); err(gmsg, t); document.getElementById('join').scrollIntoView({ behavior: 'smooth' }); };
 
+  // When the check fails (Dec 24, 2026): a Try again button that reruns it in place, and, inside the Facebook,
+  // Instagram, Threads, Messenger, TikTok or LinkedIn apps, a hint to open the page in the phone's browser.
+  var tsHelp = document.getElementById('tsHelp'), tsInApp = document.getElementById('tsInApp'), tries = 0;
+  var inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Threads|Messenger|LinkedInApp|musical_ly|TikTok|BytedanceWebview/i.test(navigator.userAgent || '');
+  var loadTs = function () {
+    var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTs'; s.async = true;
+    s.onerror = function () { s.remove(); tsFail(); };
+    document.head.appendChild(s);
+  };
+  var tsFail = function () {
+    token = null; go.disabled = true; tries += 1;
+    err(gmsg, tries > 2 ? 'The check still did not go through. Try again, or email support@enrichifydata.com and we will set up your seat.' : 'The check did not go through. Tap Try the check again.');
+    tsHelp.hidden = false; tsInApp.hidden = !inApp;
+  };
+  document.getElementById('tsRetry').addEventListener('click', function () {
+    gmsg.className = 'msg'; gmsg.textContent = 'Running the check again...'; tsHelp.hidden = true;
+    if (window.turnstile && widget !== null) { turnstile.reset(widget); } else { loadTs(); }
+    setTimeout(function () { if (gmsg.textContent === 'Running the check again...') gmsg.textContent = ''; }, 4000);
+  });
+  document.getElementById('tsCopy').addEventListener('click', function () {
+    var b = this, url = location.origin + location.pathname + '#join';
+    var done = function () { b.textContent = 'Link copied. Paste it into Safari or Chrome.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link:', url); });
+    else window.prompt('Copy this link:', url);
+  });
+
   // The human check (Cloudflare Turnstile). The site key comes from LEO; with no key the check is off.
   fetch('/leo/api/edition', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
     if (!j.turnstile) { go.disabled = false; return; }
     document.getElementById('tsNote').hidden = false;
     window.onTs = function () {
-      widget = turnstile.render('#ts', { sitekey: j.turnstile, callback: function (t) { token = t; go.disabled = false; gmsg.textContent = ''; }, 'expired-callback': function () { token = null; go.disabled = true; }, 'error-callback': function () { err(gmsg, 'The check could not load. Refresh the page, or email support@enrichifydata.com.'); } });
+      widget = turnstile.render('#ts', { sitekey: j.turnstile, callback: function (t) { token = t; go.disabled = false; gmsg.className = 'msg'; gmsg.textContent = ''; tsHelp.hidden = true; }, 'expired-callback': function () { token = null; go.disabled = true; }, 'error-callback': function () { tsFail(); return true; } });
     };
-    var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTs'; s.async = true; document.head.appendChild(s);
+    loadTs();
   });
   go.addEventListener('click', function () {
     go.disabled = true; gmsg.className = 'msg'; gmsg.textContent = '';
