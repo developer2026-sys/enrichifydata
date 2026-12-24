@@ -65,17 +65,19 @@
   @media (max-width:860px) { .hero .wrap, .form-wrap, .privacy { grid-template-columns:1fr; } .grid3, .steps { grid-template-columns:1fr; } header nav { display:none; } .hero .gk { max-width:180px; } .row2 { grid-template-columns:1fr; } }
   [hidden] { display:none !important; }
   .btn:disabled { opacity:.5; cursor:not-allowed; box-shadow:none; }
-  @media (min-width:861px) { #apply > div:first-child { position:sticky; top:96px; } #apply > .done { grid-column:2; grid-row:1; } }
+  @media (min-width:861px) { #apply > div:first-child { position:sticky; top:96px; } }
   @media (max-width:520px) { header .btn { padding:10px 14px; font-size:14px; white-space:nowrap; } header img { height:32px; } }
   .gate { max-width:640px; }
   .seats { width:100%; }
-  .done { background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px 28px; box-shadow:0 20px 50px rgba(45,46,67,.08); }
-  .done:focus { outline:none; }
-  .done-check { display:inline-grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#2f8a5b; color:#fff; font-size:24px; font-weight:800; }
-  .done h3 { font-size:26px; margin:14px 0 8px; }
-  .done p { color:var(--ink-2); margin-bottom:12px; }
-  .done-seats { font-weight:700; color:var(--ink); }
-  .done .btn { margin-top:8px; }
+  .pop { position:fixed; inset:0; z-index:50; background:rgba(18,56,79,.55); display:grid; place-items:center; padding:20px; }
+  .pop-card { background:#fff; border-radius:18px; padding:32px 28px 24px; max-width:440px; width:100%; text-align:center; box-shadow:0 30px 70px rgba(18,56,79,.35); }
+  .pop-card:focus { outline:none; }
+  .pop-leo { display:block; margin:0 auto 10px; }
+  .pop-card h3 { font-size:26px; line-height:1.15; margin:0 0 10px; color:var(--ink); }
+  .pop-card p { color:var(--ink-2); margin:0 0 12px; }
+  .done-seats { font-weight:700; color:var(--ink) !important; }
+  .pop-card .btn { margin:6px 0 10px; }
+  .pop-note { font-size:13px; color:var(--muted) !important; margin:0 !important; }
   .seats-top { font-size:15px; color:var(--ink-2); }
   .seats-top b { font-size:28px; font-weight:800; color:var(--ink); margin-right:2px; }
   .seats-bar { height:10px; border-radius:99px; background:#e3eef5; overflow:hidden; margin:8px 0 6px; }
@@ -208,15 +210,19 @@
     <button class="btn btn-primary" type="submit" id="sb">Apply for my beta seat</button>
     <div class="msg" id="msg" role="status"></div>
   </form>
-  <div class="done" id="done" hidden tabindex="-1">
-    <span class="done-check" aria-hidden="true">&#10003;</span>
-    <h3>Application received.</h3>
-    <p>We read every application ourselves and will reach out to you about your beta seat.</p>
-    <p class="done-seats" id="doneSeats"></p>
-    <a class="btn btn-primary" href="/">Back to the home page</a>
-  </div>
   </div>
 </div></section>
+
+<div class="pop" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneH">
+  <div class="pop-card" tabindex="-1" id="doneCard">
+    <img class="pop-leo" src="/leo/leo-logo-business.svg" alt="" width="72" height="72">
+    <h3 id="doneH">You&rsquo;re in line, thank you.</h3>
+    <p>Leo has your application. We read every one ourselves and will reach out to you about your beta seat.</p>
+    <p class="done-seats" id="doneSeats"></p>
+    <a class="btn btn-primary" href="/" id="doneGo">Back to the home page</a>
+    <p class="pop-note" id="doneNote">Taking you back in <b id="doneCount">8</b> seconds.</p>
+  </div>
+</div>
 
 <footer><div class="wrap">
   <span>&copy; 2026 Enrichify LLC. LEO by Enrichify is a product of Enrichify LLC. LEO™ and LEO by Enrichify™ are trademarks of Enrichify LLC.</span>
@@ -275,8 +281,10 @@
         var sl = r.j.seats;
         document.getElementById('doneSeats').textContent = sl ? (sl.left > 0 ? sl.left + ' of ' + sl.total + ' beta seats left.' : 'That was the last beta seat. You are first in line for the next group.') : '';
         document.querySelectorAll('[data-seats=cta]').forEach(function (el) { el.hidden = true; });
-        f.hidden = true; var dn = document.getElementById('done'); dn.hidden = false;
-        var top = dn.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo({ top: top, behavior: 'smooth' }); setTimeout(function () { dn.focus({ preventScroll: true }); }, 400);
+        var dn = document.getElementById('done'); dn.hidden = false; document.body.style.overflow = 'hidden';
+        setTimeout(function () { document.getElementById('doneCard').focus(); }, 50);
+        var left = 8, cnt = document.getElementById('doneCount');
+        var tick = setInterval(function () { left--; cnt.textContent = left; if (left <= 0) { clearInterval(tick); location.href = '/'; } }, 1000);
       })
       .catch(function (e2) { err(msg, e2.message); })
       .then(function () { sb.disabled = false; sb.textContent = 'Apply for my beta seat'; });
