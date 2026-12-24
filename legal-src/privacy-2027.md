@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 21, 2026 (carries forward the changes in the version effective December 21, 2026). Updated: December 19, 2026 (text alerts: mobile numbers in section 2, Twilio and text message terms in section 6; ElevenLabs added for spoken LEO Help answers in section 5; LinkedIn and TikTok data disclosures added December 17 in section 7).
+Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 24, 2026 (carries forward the Meta data section, connected platforms, beta applications, and Cloudflare from the version effective December 24, 2026). Updated: December 21, 2026 (carries forward the changes in the version effective December 21, 2026). Updated: December 19, 2026 (text alerts: mobile numbers in section 2, Twilio and text message terms in section 6; ElevenLabs added for spoken LEO Help answers in section 5; LinkedIn and TikTok data disclosures added December 17 in section 7).
 
 ## 1. Who we are
 
@@ -16,9 +16,9 @@ For data our business customers connect to the Service, the customer decides wha
 
 **Records of your agreement.** When you accept our Terms of Service, Privacy Policy, and Acceptable Use Policy, we record your name, email, organization, the version you accepted and a fingerprint of its exact text, the date and time, your IP address, and your browser.
 
-**Waitlist and trial requests.** Organization name, type, website, contact name, role, work email, optional phone, and anything you choose to tell us.
+**Beta applications, waitlist and trial requests.** Organization name, type, website, number of locations, contact name, role, work email, optional phone, which social and review channels the organization uses today, which LEO features it wants, and anything you choose to tell us. Before the beta application opens, Cloudflare checks that the visitor is a person and not an automated program; Cloudflare's privacy policy applies to that check. We send one confirmation email to the address on the application.
 
-**Connected account access.** When a customer connects Facebook, Instagram, a Google Business Profile, YouTube, or a LEO Operations work tool (Slack, GitHub, Zendesk, Freshdesk, Jira, Trello, Asana, Monday.com, Zoom, or Salesforce), we receive and store an access token or API key, encrypted at rest, plus the names and IDs of the Pages, channels, repositories, ticket groups, projects, boards, or groups the customer selects.
+**Connected account access.** When a customer connects a Facebook Page, an Instagram professional account, a Threads profile, a Google Business Profile, YouTube, a LinkedIn Page, a TikTok Business Account, X, or a LEO Operations work tool (Slack, GitHub, Zendesk, Freshdesk, Jira, Trello, Asana, Monday.com, Zoom, or Salesforce), we receive and store an access token or API key, encrypted at rest, plus the names and IDs of the Pages, channels, repositories, ticket groups, projects, boards, or groups the customer selects.
 
 **Public social comments (signals).** For accounts a customer connects, we read public posts and comments. We use the text only to classify it, then discard it. We keep: the date, the platform, the location it belongs to, a topic label, sentiment scores, request categories, and a salted one-way hash of the item ID used only to avoid counting it twice.
 
@@ -72,6 +72,7 @@ We share personal information only with:
 | Anthropic, PBC | AI classification of public social comment text and reply drafts |
 | ElevenLabs, Inc. | Reading LEO Help answers aloud when you click Listen |
 | Twilio Inc. | Delivery of text message alerts you opt in to (United States) |
+| Cloudflare, Inc. | The human check on the LEO beta application (Turnstile), which uses information about the visitor's browser and connection |
 | Data partners and AI developers | Research, analytics, and model training using Anonymized Operational Data only, under contracts that prohibit re-identification |
 
 We also disclose information when required by law or legal process, to protect rights, safety, and security, or as part of a merger, acquisition, or sale of assets, in which case this policy continues to apply. We will update this list before adding a new provider that processes personal information.
@@ -165,9 +166,51 @@ LEO uses TikTok data only to provide these features to the workspace that connec
 
 **How long LEO keeps it, and how to delete it.** Comment text and commenter details are not stored: LEO fetches them from TikTok when needed and discards them after the request. LEO keeps the encrypted access and refresh tokens and the account name and ID until you disconnect the account or your workspace closes, and signals (date, topic, sentiment, category, and a hashed ID, with no text and no commenter identity) while your workspace is open. A workspace admin can disconnect TikTok in LEO Settings at any time, which immediately deletes the stored tokens and account details. You can also remove LEO in the TikTok app under Settings and privacy, Security and permissions, Apps and services permissions. To have all data LEO holds from TikTok deleted, including signals, email support@enrichifydata.com; we delete it within 7 days of your request.
 
-### Other platforms
+### Meta data (Facebook, Instagram and Threads)
 
-**Meta.** LEO reads public posts and comments on Facebook Pages, Instagram business accounts, and Threads profiles you connect, under the Meta Platform Terms, and posts the replies your users send. You can remove LEO in your Facebook Business Integrations settings or your Threads settings.
+This part explains how LEO handles data it receives from Meta Platforms, Inc. when a workspace admin connects a Facebook Page, an Instagram professional account, or a Threads profile. LEO accesses this data through Meta's APIs under the [Meta Platform Terms](https://developers.facebook.com/terms/) and the [Meta Developer Policies](https://developers.facebook.com/devpolicy/). When you connect, Meta shows you each permission and lets you choose the Pages and accounts LEO may use.
+
+**Data LEO accesses.**
+
+| Meta permission | What LEO accesses | Why |
+| --- | --- | --- |
+| pages_show_list | The list of Facebook Pages you manage: Page name and ID. | So you can choose which Page to connect |
+| pages_read_engagement | Your Page's own posts (text and date) and the comments on them: comment text, date, comment ID, and whether your Page has replied. | To show comments on the Respond page with the post they belong to, and to turn them into signals |
+| pages_read_user_content | Comments people leave on your Page's posts. | Same as above. Meta requires this permission to read comments written by people other than your Page |
+| pages_manage_engagement | Permission to post a reply as your Page to a comment on your Page's posts. | To post the reply an admin in your workspace approves |
+| instagram_basic | Your Instagram professional account's username and ID, and your own posts (caption and date). | To identify the account and show each comment with the post it belongs to |
+| instagram_manage_comments | Comments on your own Instagram posts (text, date, comment ID), and permission to reply to them. | To show comments on the Respond page, turn them into signals, and post the reply you approve |
+| threads_basic | Your Threads username and ID, and your own Threads posts (text and date). | To identify the profile and show each reply with the post it belongs to |
+| threads_read_replies | Replies people leave on your own Threads posts (text, date, reply ID). | To show replies on the Respond page and turn them into signals |
+| threads_manage_replies and threads_content_publish | Permission to create and publish a reply from your Threads profile. | To post the reply you approve. Meta requires both to publish a reply |
+
+LEO does not read private messages, Messenger, Instagram Direct, ads, insights about individual people, friends or followers lists, or anything outside the Pages and accounts you connect. LEO does not store the names, usernames, profile photos, or account IDs of the people who comment; it checks a comment's author only to tell whether the comment came from your own Page or account.
+
+**How LEO uses it.**
+
+- To show comments, and the post each one is on, to the signed-in users of your workspace on the Respond page, so you can answer them
+- To classify comment text into signals (topic, sentiment, and request category) for your dashboard, alerts, and daily brief
+- To draft suggested replies, and to post a reply as your Page or account only when an admin in your workspace clicks Send or approves a group reply. LEO never posts on its own and never publishes posts other than the replies you approve
+- To count replies for your response scoreboard
+
+LEO uses Meta data only to provide these features to the workspace that connected the Page or account. We do not use Meta data for advertising or ad targeting, do not sell, license, or rent it, do not give it to data brokers, do not build profiles of the people who comment, do not use it for surveillance or to make eligibility decisions about anyone, do not use it to develop, improve, or train any artificial intelligence or machine learning model, and do not include it in any anonymized data product, data licensing program, or the Operational Data Program.
+
+**Who receives it.**
+
+- **Anthropic, PBC** (our AI provider) receives comment and post text with names, email addresses, phone numbers, links, and @mentions removed, to classify it and draft replies. Our agreement with Anthropic does not allow it to use this data to train its models.
+- **Meta** receives the replies you approve, which LEO posts to your Page, Instagram account, or Threads profile.
+- **Vercel Inc.** (hosting) and **MongoDB, Inc.** (database) process data only on our instructions. The database holds encrypted access tokens and derived signals, not comment or post text.
+- **Resend** delivers your daily brief and alerts, which contain counts and links, not comment text.
+
+**How long LEO keeps it.** Comment text, post text, and commenter details are not stored: LEO fetches them from Meta when your workspace opens the Respond page or Leo listens, and discards them after the request. LEO keeps the encrypted access tokens and the Page or account name and ID until you disconnect or your workspace closes, and signals (date, topic, sentiment, category, and a hashed ID, with no text and no commenter identity) while your workspace is open.
+
+<a id="meta-data-deletion"></a>**How to remove LEO and delete your Meta data.**
+
+1. **Disconnect in LEO.** A workspace admin opens LEO, goes to Locations, and clicks Disconnect next to Facebook, Instagram, or Threads. This immediately deletes the stored access token and the Page or account details.
+2. **Remove LEO at Meta.** On Facebook, go to Settings and privacy, Settings, Business integrations, choose LEO by Enrichify, and click Remove. In the Instagram or Threads app, open Settings, find Website permissions (Apps and websites), and remove LEO by Enrichify. When you remove LEO from Threads or ask Meta to delete your data, Meta notifies us and we delete that Threads connection and its access token automatically.
+3. **Ask us to delete everything.** To have all data LEO holds from Meta deleted, including signals, email support@enrichifydata.com from the email address on your LEO account, or write to Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038. We delete it within 7 days and confirm by email when it is done.
+
+### Other platforms
 
 **X.** LEO reads public replies and mentions on the X account you connect and posts the replies your users send. Text is handled the same way as other public comments: used to classify and draft, then discarded. You can remove LEO in your X settings under Security and account access, Apps and sessions.
 
@@ -185,7 +228,7 @@ Disconnecting any account in LEO deletes its stored access token and, for LEO Op
 | Anonymous signals and Operations timing data | While the account is open |
 | Trial and pilot workspaces that do not become paid | Kept, with no new data collected, until the owner asks us to delete them or we close the workspace after at least 30 days' email notice to the owner. Then deleted within 60 days |
 | Anonymized Operational Data | Indefinitely; it cannot be linked to a customer or person |
-| Waitlist and trial requests | Up to 24 months, or sooner on request |
+| Beta applications, waitlist and trial requests | Up to 24 months, or sooner on request |
 | Security and server logs | Up to 90 days |
 | Backups | Encrypted backups are kept in private storage at our hosting provider and on encrypted storage controlled by Enrichify. We keep backup copies, including of trial workspaces and closed accounts, for as long as we need them for recovery, training, and development, which may be indefinitely. See below |
 

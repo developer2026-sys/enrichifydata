@@ -1,7 +1,7 @@
 const fs = require('fs'); const crypto = require('crypto');
 // The version every user accepts. Bump it with any change to terms, privacy, aup or dpa, and set the same
 // TERMS_VERSION in the LEO app. Each version is archived once and never overwritten.
-const VERSION = '2026-12-21-2'; const { marked } = require('marked') /* npm i marked@14 */;
+const VERSION = '2026-12-24'; const { marked } = require('marked') /* npm i marked@14 */;
 const root = process.env.SITE_ROOT || '/home/claude/enrichifydata';
 const src = fs.readFileSync(`${root}/legal/terms.html`, 'utf8'); // terms.html holds one clean copy of the legal styles
 const baseStyle = src.match(/<style>[\s\S]*?<\/style>/)[0];
@@ -52,7 +52,7 @@ for (const [k, t] of next.slice(0, 3)) {
   const html = marked.parse(md).replace(/<p>Effective date:/, '<p class="eff">Effective date:');
   fs.writeFileSync(`${root}/legal/${k}.html`, page(`LEO ${t} (effective January 6, 2027)`, html, k).replace(nav(k), nav(k, next)));
 }
-const idx = `<h1>LEO legal</h1><p class="eff">Version ${VERSION}, effective December 21, 2026. <a href="/legal/archive">Earlier versions</a>.</p><p>These documents govern use of LEO by Enrichify, operated by Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038. Questions go to <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>.</p><ul>${docs.map(([d, t]) => `<li><a href="/legal/${d}">${t}</a></li>`).join('')}</ul>`;
+const idx = `<h1>LEO legal</h1><p class="eff">Version ${VERSION}, effective December 24, 2026. <a href="/legal/archive">Earlier versions</a>.</p><p>These documents govern use of LEO by Enrichify, operated by Enrichify LLC, 12175 Visionary Way, Fishers, Indiana 46038. Questions go to <a href="mailto:support@enrichifydata.com">support@enrichifydata.com</a>.</p><ul>${docs.map(([d, t]) => `<li><a href="/legal/${d}">${t}</a></li>`).join('')}</ul>`;
 fs.writeFileSync(`${root}/legal/index.html`, page('LEO Legal', idx, ''));
 console.log('built', fs.readdirSync(`${root}/legal`));
 

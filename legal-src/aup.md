@@ -1,6 +1,6 @@
 # LEO Acceptable Use Policy
 
-Effective date: December 21, 2026. Version 2026-12-21-2. Replaces version 2026-12-21 (backups, training, and development) and the version effective December 1, 2026.
+Effective date: December 24, 2026. Version 2026-12-24. Replaces version 2026-12-21-2 (no change to this document; the version changed because the Privacy Policy was updated), version 2026-12-21, and the version effective December 1, 2026.
 
 LEO exists to help organizations hear their communities, answer them, and remove bottlenecks from their work. It is built so it cannot identify commenters or watch individual employees through their work tools, and this policy keeps it that way. It is part of the LEO Terms of Service.
 

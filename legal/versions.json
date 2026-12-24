@@ -11,7 +11,13 @@
       "privacy": "2cabef2fb12c1644eebf2e8fbaea8510c9c79153972cfb9f701c1f3e0a5bfdc9",
       "aup": "3ebe099c0fa848ed4c8d3e015e550ebc26bed67a0b299c618e1513b20818beb8",
       "dpa": "7b9b65b507df9789dfe3ce9eaa76af7a11db0bc60eeb2fc69fd7aa8f7cf53b4f"
+    },
+    "2026-12-24": {
+      "terms": "7483f44225fab89022d977a145500ca025e1396cf12e728c219e07be7f863692",
+      "privacy": "ab54570e69adf3b6c6ec36f909fce9aa75fe56023fea730a63327d60cfa5c6f1",
+      "aup": "8b5f29ee67d79b891eb32bcac3a8494250bef95c11c92576773e6c38e3676bff",
+      "dpa": "3c151cd6e3fd27764205bf3be84e949d9b97f0231f9ea824878cd967007b3da0"
     }
   },
-  "current": "2026-12-21-2"
+  "current": "2026-12-24"
 }
