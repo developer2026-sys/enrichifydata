@@ -98,7 +98,8 @@
   }
   function save() {
     clearTimeout(timer);
-    var body = { coverage: $('ivCover').value, people: rows.map(function (p) { return { id: p.id, name: p.name, email: p.email, title: p.title, owns: p.owns, role: p.role, locations: p.locations || [] }; }) };
+    var used = Array.prototype.slice.call(document.querySelectorAll('#ivChans input:checked')).map(function (i) { return i.value; });
+    var body = { coverage: $('ivCover').value, channels: { used: used, other: $('ivChanOther').value }, people: rows.map(function (p) { return { id: p.id, name: p.name, email: p.email, title: p.title, owns: p.owns, role: p.role, locations: p.locations || [] }; }) };
     return call('PUT', '', body).then(function (v) { dirty = false; err(''); load(v); return v; }).catch(function (e) { err(e.message); throw e; });
   }
   function soon() { dirty = true; status(); clearTimeout(timer); timer = setTimeout(function () { save().catch(function () {}); }, 2500); }
@@ -146,6 +147,16 @@
     (dirty ? save().then(go) : go()).catch(function () {});
   };
   $('ivCover').addEventListener('input', soon);
+  // Step 4: which channels they use today (Dec 23, 2026).
+  var CHANS = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['threads', 'Threads'], ['youtube', 'YouTube'], ['linkedin', 'LinkedIn'], ['x', 'X (Twitter)'], ['tiktok', 'TikTok'], ['google', 'Google reviews'], ['trustpilot', 'Trustpilot'], ['yelp', 'Yelp'], ['reddit', 'Reddit']];
+  $('ivChans').innerHTML = CHANS.map(function (c) { return '<label class="iv-chan"><input type="checkbox" value="' + c[0] + '"> ' + c[1] + '</label>'; }).join('');
+  $('ivChans').addEventListener('change', soon);
+  $('ivChanOther').addEventListener('input', soon);
+  function showChans(ch) {
+    var on = (ch && ch.used) || [];
+    Array.prototype.forEach.call(document.querySelectorAll('#ivChans input'), function (i) { i.checked = on.indexOf(i.value) !== -1; });
+    $('ivChanOther').value = (ch && ch.other) || '';
+  }
   $('ivSave').onclick = function () { save().catch(function () {}); };
   $('ivLive').onclick = function () {
     var pending = rows.filter(function (p) { return !p.invited && (p.name || p.email); }).length;
@@ -160,5 +171,5 @@
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
   if (!/^[A-Za-z0-9_-]{30,80}$/.test(key)) { err('This page needs your private link from Enrichify. Check the link in your email, or ask support@enrichifydata.com.'); $('ivStatus').textContent = ''; $('ivSave').disabled = true; $('ivLive').disabled = true; return; }
-  call('GET').then(function (v) { $('ivCover').value = v.coverage || ''; load(v); }).catch(function (e) { err(e.message); $('ivStatus').textContent = ''; $('ivSave').disabled = true; $('ivLive').disabled = true; });
+  call('GET').then(function (v) { $('ivCover').value = v.coverage || ''; showChans(v.channels); load(v); }).catch(function (e) { err(e.message); $('ivStatus').textContent = ''; $('ivSave').disabled = true; $('ivLive').disabled = true; });
 })();

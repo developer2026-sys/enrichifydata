@@ -70,6 +70,12 @@
   .iv-sec h2.display { margin-top: 10px; }
   .iv-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 22px; margin-top: 18px; }
   .iv-locs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .iv-chans { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .iv-chan { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid #cfd8df; border-radius: 6px; background: #fff; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+  .iv-chan input { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }
+  .iv-chan:has(input:checked) { border-color: var(--blue); background: #eef5fb; }
+  .iv-chan-other { margin-top: 14px; }
+  .iv-chan-other input { width: 100%; font-size: 14px; padding: 9px 10px; }
   .iv-loc { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 4px 8px; border: 1px solid #cfd8df; border-radius: 4px; background: #fff; font-weight: 700; font-size: 14px; }
   .iv-loc small { font-weight: 400; color: var(--muted); }
   .iv-loc svg { width: 11px; height: 15px; fill: var(--blue); }
@@ -179,6 +185,17 @@
   <h2 class="display">Who watches every location?</h2>
   <p class="lead">One or two people who see all locations: usually marketing or operations. Name them here, and give them Manager access above.</p>
   <div class="iv-card"><input id="ivCover" maxlength="300" placeholder="For example: our marketing manager and our director of retail" aria-label="Who watches every location"></div>
+</div></section>
+
+<section class="iv-sec" id="chans"><div class="wrap">
+  <div class="label">Step 4</div>
+  <h2 class="display">Which channels do you use today?</h2>
+  <p class="lead">Tick every place people review you or talk to you. Nothing connects yet: this tells Leo which channels to set up with you, and which ones to watch for when they are missing.</p>
+  <div class="iv-card">
+    <div class="iv-chans" id="ivChans"></div>
+    <label class="iv-chan-other">Anything else? (optional)
+      <input id="ivChanOther" maxlength="200" placeholder="For example: Nextdoor, Facebook groups, a community forum"></label>
+  </div>
 </div></section>
 
 <div class="iv-bar"><div class="wrap">
