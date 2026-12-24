@@ -6,6 +6,30 @@
   var API = (q.get('ed') === 'church' ? '/leo-church' : '/leo') + '/api/interview/' + encodeURIComponent(key);
   var LEVELS = [['viewer', 'Viewer (free)'], ['responder', 'Responder'], ['manager', 'Store manager'], ['lead', 'Manager'], ['admin', 'Admin']];
   var LABEL = {}; LEVELS.forEach(function (l) { LABEL[l[0]] = l[1]; });
+  // What each access level can do (same as LEO's access spec). Shown above the list and under each person.
+  var GUIDE = {
+    admin: { who: 'For the people who run the whole account.', line: 'Everything, including settings, connections, billing and security.',
+      can: ['Everything in LEO: settings, connections, billing and security', 'Add, pause and change anyone\'s access', 'Reply to customers, assign work and approve replies', 'Every report and dollar figure'],
+      cant: ['Transfer ownership or close the account (owner only)'] },
+    lead: { who: 'Runs the team day to day.', line: 'Replies, approves replies, assigns work, sees reports. No billing, connections or security.',
+      can: ['Reply to customers and approve Responder replies', 'Assign and reassign tasks, and set who owns each responsibility', 'Add and pause Responders and Viewers', 'Reports, Pulse Tide, the leaderboard and dollar figures'],
+      cant: ['Billing, connections, locations or security', 'Add Admins'] },
+    manager: { who: 'Runs one or more stores.', line: 'Sees and answers customers at their own locations only.',
+      can: ['See and answer customers at their own locations', 'Assign work at their locations', 'Their locations\' reports, alerts and standing'],
+      cant: ['See other locations', 'Settings, billing or connections'] },
+    responder: { who: 'Answers customers.', line: 'Answers customers with Leo\'s drafts and works their tasks. No dollar figures or settings.',
+      can: ['Reply to customers with drafts Leo writes', 'Take tasks for themselves and work them', 'Send a signal to a teammate'],
+      cant: ['Dollar figures, settings or billing', 'Assign work to other people'] },
+    viewer: { who: 'Executives, board members and partners who watch.', line: 'Sees the dashboard, signals and reports. Changes nothing. Free.',
+      can: ['See the dashboard, signals and reports', 'Get the daily brief', 'Send a signal to a teammate'],
+      cant: ['Reply to customers', 'Assign tasks or change settings'] },
+  };
+  function guideHtml() {
+    return '<details class="iv-levels"' + (window.matchMedia('(max-width: 640px)').matches ? '' : ' open') + '><summary>What each access level can do</summary><div class="iv-lv-grid">' + ['admin', 'lead', 'manager', 'responder', 'viewer'].map(function (k) {
+      var g = GUIDE[k];
+      return '<div class="iv-lv"><b>' + esc(LABEL[k]) + '</b><span class="iv-who">' + esc(g.who) + '</span><ul class="can">' + g.can.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul><ul class="cant">' + g.cant.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
+    }).join('') + '</div></details>';
+  }
   var state = null, rows = [], dirty = false, timer = null, busy = false;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -72,6 +96,7 @@
       dropHtml(p, i) +
       (p.invited ? '<span></span>' : '<button type="button" class="iv-x" data-x="' + i + '" aria-label="Remove this person" title="Remove">&times;</button>') +
       (p.invited ? '<span class="sent">Invited. They have their sign-in email.</span>' : p.problem ? '<span class="bad">' + esc(p.problem) + '</span>' : '') +
+      (GUIDE[p.role] ? '<span class="lvl"><b>' + esc(LABEL[p.role]) + ':</b> ' + esc(GUIDE[p.role].line) + '</span>' : '') +
       '</div>';
   }
   function drawRows() {
@@ -94,6 +119,7 @@
   function load(v) {
     state = v; rows = (v.people || []).map(function (p) { return Object.assign({ touched: p.role !== p.suggested }, p); });
     $('ivTitle').textContent = 'Tell Leo who is on the ' + v.org.name + ' team.';
+    if ($('ivLevels') && !$('ivLevels').firstChild) $('ivLevels').innerHTML = guideHtml();
     drawLocs(); drawRows(); status();
   }
   function save() {
@@ -111,6 +137,7 @@
     else p[f] = e.target.value;
     if (f === 'title' && !p.touched) { p.role = suggest(p.title); row.querySelector('[data-f="role"]').value = p.role; }
     if (f === 'title' || f === 'role') { var s = row.querySelector('.sug'); var sug = suggest(p.title); if (s) s.textContent = p.role === sug ? 'Leo suggests this' : 'Leo suggests ' + LABEL[sug]; }
+    if (f === 'title' || f === 'role') { var lv = row.querySelector('.lvl'); if (lv && GUIDE[p.role]) lv.innerHTML = '<b>' + esc(LABEL[p.role]) + ':</b> ' + esc(GUIDE[p.role].line); }
     soon();
   });
   $('ivRows').addEventListener('click', function (e) {
