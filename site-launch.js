@@ -1,5 +1,5 @@
 // When LEO public sign-up opens (from the super admin console's launch switch), every
-// "Join the waitlist" / "Get early access" link on this page becomes a sign-up link.
+// "Apply for a beta seat" / "Join the waitlist" link on this page becomes a sign-up link.
 // Until then nothing changes. Links marked data-keep are never touched.
 (function () {
   var SIGNUP = '/leo/#/signup';
@@ -9,7 +9,7 @@
       if (!j || !j.signup) return;
       document.querySelectorAll('a[href="/waitlist"]:not([data-keep])').forEach(function (a) {
         a.href = SIGNUP;
-        if (/waitlist|early access/i.test(a.textContent)) a.textContent = 'Start your free trial';
+        if (/waitlist|early access|beta seat/i.test(a.textContent)) a.textContent = 'Start your free trial';
       });
       var w = document.getElementById('launch-open');
       if (w) w.hidden = false;
