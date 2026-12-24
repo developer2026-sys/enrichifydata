@@ -1,6 +1,6 @@
 # LEO text alerts
 
-Effective date: December 19, 2026.
+Effective date: December 19, 2026. Updated December 24, 2026 (screenshots of the opt-in added).
 
 LEO by Enrichify is operated by ENRICHIFY LLC, registered at 6142 East 96th Street Place, Indianapolis, Indiana 46250. LEO office: 12175 Visionary Way, Fishers, Indiana 46038.
 
@@ -27,6 +27,14 @@ Sign in to LEO, open Settings, then Your notifications, and find "Text me when s
 "I agree to receive text message alerts from LEO by Enrichify (ENRICHIFY LLC) at this number for the alert sections I choose, such as when a teammate needs something from me, a task is assigned to me, or an urgent signal rises. Msg frequency varies, up to 8 per day. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase."
 
 Tap Send code. LEO texts you a 6-digit code. Type it into LEO to turn alerts on, then choose your alert sections. The box is never checked for you, and alerts never start without the code.
+
+What the opt-in looks like in LEO (Settings, Your notifications). The box starts unchecked:
+
+![LEO texting opt-in: mobile number field and the unchecked consent box with the full statement, then Send code](/legal/img/text-alerts-optin-step1.png)
+
+After Send code, LEO texts a 6-digit code. Texts turn on only after the person types it in:
+
+![LEO texting opt-in step 2: enter the 6-digit code, then Turn on texts](/legal/img/text-alerts-optin-step2.png)
 
 ## How often
 
