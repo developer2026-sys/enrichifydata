@@ -65,10 +65,17 @@
   @media (max-width:860px) { .hero .wrap, .form-wrap, .privacy { grid-template-columns:1fr; } .grid3, .steps { grid-template-columns:1fr; } header nav { display:none; } .hero .gk { max-width:180px; } .row2 { grid-template-columns:1fr; } }
   [hidden] { display:none !important; }
   .btn:disabled { opacity:.5; cursor:not-allowed; box-shadow:none; }
-  @media (min-width:861px) { #apply > div:first-child { position:sticky; top:96px; } }
+  @media (min-width:861px) { #apply > div:first-child { position:sticky; top:96px; } #apply > .done { grid-column:2; grid-row:1; } }
   @media (max-width:520px) { header .btn { padding:10px 14px; font-size:14px; white-space:nowrap; } header img { height:32px; } }
   .gate { max-width:640px; }
   .seats { width:100%; }
+  .done { background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px 28px; box-shadow:0 20px 50px rgba(45,46,67,.08); }
+  .done:focus { outline:none; }
+  .done-check { display:inline-grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#2f8a5b; color:#fff; font-size:24px; font-weight:800; }
+  .done h3 { font-size:26px; margin:14px 0 8px; }
+  .done p { color:var(--ink-2); margin-bottom:12px; }
+  .done-seats { font-weight:700; color:var(--ink); }
+  .done .btn { margin-top:8px; }
   .seats-top { font-size:15px; color:var(--ink-2); }
   .seats-top b { font-size:28px; font-weight:800; color:var(--ink); margin-right:2px; }
   .seats-bar { height:10px; border-radius:99px; background:#e3eef5; overflow:hidden; margin:8px 0 6px; }
@@ -201,6 +208,13 @@
     <button class="btn btn-primary" type="submit" id="sb">Apply for my beta seat</button>
     <div class="msg" id="msg" role="status"></div>
   </form>
+  <div class="done" id="done" hidden tabindex="-1">
+    <span class="done-check" aria-hidden="true">&#10003;</span>
+    <h3>Application received.</h3>
+    <p>We read every application ourselves and will reach out to you about your beta seat.</p>
+    <p class="done-seats" id="doneSeats"></p>
+    <a class="btn btn-primary" href="/">Back to the home page</a>
+  </div>
   </div>
 </div></section>
 
@@ -256,10 +270,13 @@
       .then(function (r) {
         if (!r.ok && r.j.recheck) { back(r.j.error); return; }
         if (!r.ok) throw new Error(r.j.error || 'Something went wrong. Email support@enrichifydata.com.');
-        f.reset(); msg.className = 'msg ok';
+        f.reset();
         try { if (window.adroll && adroll.track) adroll.track('pageView', { segment_name: 'leo_waitlist_signup', conversion_value: 0 }); } catch (e) { /* tracking is optional */ }
-        msg.textContent = 'Application received. We read every one ourselves and will reach out to you about your beta seat.';
-        if (r.j.seats) document.querySelectorAll('[data-seats=cta]').forEach(function (el) { el.textContent = r.j.seats.left > 0 ? r.j.seats.left + (r.j.seats.left === 1 ? ' seat left.' : ' seats left.') : 'That was the last seat.'; });
+        var sl = r.j.seats;
+        document.getElementById('doneSeats').textContent = sl ? (sl.left > 0 ? sl.left + ' of ' + sl.total + ' beta seats left.' : 'That was the last beta seat. You are first in line for the next group.') : '';
+        document.querySelectorAll('[data-seats=cta]').forEach(function (el) { el.hidden = true; });
+        f.hidden = true; var dn = document.getElementById('done'); dn.hidden = false;
+        var top = dn.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo({ top: top, behavior: 'smooth' }); setTimeout(function () { dn.focus({ preventScroll: true }); }, 400);
       })
       .catch(function (e2) { err(msg, e2.message); })
       .then(function () { sb.disabled = false; sb.textContent = 'Apply for my beta seat'; });
