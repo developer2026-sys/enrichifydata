@@ -1,6 +1,6 @@
 # LEO Data Processing Addendum
 
-Effective date: December 21, 2026. Version 2026-12-21-2. Replaces version 2026-12-21 (backups, training, and development) and the version effective December 1, 2026.
+Effective date: December 24, 2026. Version 2026-12-24. Replaces version 2026-12-21-2 (no change to this document; the version changed because the Privacy Policy was updated), version 2026-12-21, and the version effective December 1, 2026.
 
 **Update:** A revised Data Processing Addendum takes effect January 6, 2027. [Read the revised Data Processing Addendum](/legal/dpa-2027).
 

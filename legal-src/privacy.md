@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: December 21, 2026. Version 2026-12-21-2. Replaces version 2026-12-21 (backups, training, and development) and the version effective December 1, 2026 (last updated December 19, 2026). This version adds team member information, records of your acceptance, X and Threads, and corrects how long we keep trial data and backups.
+Effective date: December 24, 2026. Version 2026-12-24. Replaces version 2026-12-21-2 (team member information, records of acceptance, trial data and backups), version 2026-12-21, and the version effective December 1, 2026. This version adds a full section on data from Meta (Facebook, Instagram, and Threads), including how to delete it, lists every connected platform in section 2, and adds beta applications and the Cloudflare human check.
 
 **Update:** A revised Privacy Policy takes effect January 6, 2027. [Read the revised Privacy Policy](/legal/privacy-2027).
 

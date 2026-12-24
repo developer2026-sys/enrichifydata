@@ -1,6 +1,6 @@
 # LEO Privacy Policy
 
-Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 21, 2026 (carries forward the changes in the version effective December 21, 2026). Updated: December 19, 2026 (text alerts: mobile numbers in section 2, Twilio and text message terms in section 6; ElevenLabs added for spoken LEO Help answers in section 5; LinkedIn and TikTok data disclosures added December 17 in section 7).
+Effective date: January 6, 2027. Published: December 6, 2026. Updated: December 24, 2026 (carries forward the Meta data section, connected platforms, beta applications, and Cloudflare from the version effective December 24, 2026). Updated: December 21, 2026 (carries forward the changes in the version effective December 21, 2026). Updated: December 19, 2026 (text alerts: mobile numbers in section 2, Twilio and text message terms in section 6; ElevenLabs added for spoken LEO Help answers in section 5; LinkedIn and TikTok data disclosures added December 17 in section 7).
 
 ## 1. Who we are
 
