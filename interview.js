@@ -4,7 +4,7 @@
   var q = new URLSearchParams(location.search);
   var key = q.get('k') || '';
   var API = (q.get('ed') === 'church' ? '/leo-church' : '/leo') + '/api/interview/' + encodeURIComponent(key);
-  var LEVELS = [['viewer', 'Viewer (free)'], ['responder', 'Responder'], ['manager', 'Store manager'], ['lead', 'Manager'], ['admin', 'Admin']];
+  var LEVELS = [['viewer', 'Viewer (free)'], ['responder', 'Responder'], ['manager', 'Site manager'], ['lead', 'Manager'], ['admin', 'Admin']];
   var LABEL = {}; LEVELS.forEach(function (l) { LABEL[l[0]] = l[1]; });
   // What each access level can do (same as LEO's access spec). Shown above the list and under each person.
   var GUIDE = {
@@ -14,7 +14,7 @@
     lead: { who: 'Runs the team day to day.', line: 'Replies, approves replies, assigns work, sees reports. No billing, connections or security.',
       can: ['Reply to customers and approve Responder replies', 'Assign and reassign tasks, and set who owns each responsibility', 'Add and pause Responders and Viewers', 'Reports, Pulse Tide, the leaderboard and dollar figures'],
       cant: ['Billing, connections, locations or security', 'Add Admins'] },
-    manager: { who: 'Runs one or more stores.', line: 'Sees and answers customers at their own locations only.',
+    manager: { who: 'Runs one or more sites.', line: 'Sees and answers customers at their own locations only.',
       can: ['See and answer customers at their own locations', 'Assign work at their locations', 'Their locations\' reports, alerts and standing'],
       cant: ['See other locations', 'Settings, billing or connections'] },
     responder: { who: 'Answers customers.', line: 'Answers customers with Leo\'s drafts and works their tasks. No dollar figures or settings.',

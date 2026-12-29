@@ -241,7 +241,7 @@
 <script>
 (function () {
   var CHANS = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['threads', 'Threads'], ['youtube', 'YouTube'], ['linkedin', 'LinkedIn'], ['x', 'X (Twitter)'], ['tiktok', 'TikTok'], ['google', 'Google reviews'], ['trustpilot', 'Trustpilot'], ['yelp', 'Yelp'], ['reddit', 'Reddit']];
-  var FEATS = [['replies', 'Write replies to reviews and comments'], ['signals', 'Show which customer signals cost us money'], ['briefing', 'A morning action plan and weekly briefing'], ['reports', 'Reports for owners and leaders'], ['tasks', 'Hand out tasks to my team'], ['locations', 'Watch every location in one place'], ['operations', 'LEO Operations: internal bottlenecks'], ['agency', 'Agency program: resell LEO to my clients']];
+  var FEATS = [['replies', 'Write replies to reviews and comments'], ['signals', 'Show which customer signals cost us money'], ['briefing', 'A morning action plan and weekly briefing'], ['reports', 'Reports for owners and leaders'], ['tasks', 'Hand out tasks to my team'], ['locations', 'Listen to every location in one place'], ['operations', 'LEO Operations: internal bottlenecks'], ['agency', 'Agency program: resell LEO to my clients']];
   var tick = function (name) { return function (c) { return '<label class="tick"><input type="checkbox" name="' + name + '" value="' + c[0] + '"> <span>' + c[1] + '</span></label>'; }; };
   document.getElementById('chans').innerHTML = CHANS.map(tick('chan')).join('');
   document.getElementById('feats').innerHTML = FEATS.map(tick('feat')).join('');
