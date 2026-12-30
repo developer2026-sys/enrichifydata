@@ -12,7 +12,7 @@
     needsCheck = true; document.getElementById('tsNote').hidden = false;
     var stuck = 'The check did not load. Refresh the page, or email support@enrichifydata.com and we will send your link.';
     window.onTs = function () {
-      widget = turnstile.render('#ts', { sitekey: j.turnstile, callback: function (t) { token = t; if (msg.className.indexOf('err') > -1) say(''); }, 'expired-callback': function () { token = null; }, 'error-callback': function () { token = null; say(stuck, true); return true; } });
+      widget = turnstile.render('#ts', { sitekey: j.turnstile, theme: 'light', callback: function (t) { token = t; if (msg.className.indexOf('err') > -1) say(''); }, 'expired-callback': function () { token = null; }, 'error-callback': function () { token = null; say(stuck, true); return true; } });
     };
     var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTs'; s.async = true;
     s.onerror = function () { say(stuck, true); };
