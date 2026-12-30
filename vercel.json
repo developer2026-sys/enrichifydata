@@ -15,7 +15,17 @@
   "rewrites": [
     {
       "source": "/interview",
+      "has": [
+        {
+          "type": "query",
+          "key": "k"
+        }
+      ],
       "destination": "/interview.html"
+    },
+    {
+      "source": "/interview",
+      "destination": "/interview-request.html"
     },
     {
       "source": "/churches",
