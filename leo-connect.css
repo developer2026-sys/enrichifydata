@@ -1,0 +1,35 @@
+/* Leo connects (Dec 30, 2026): the gecko touches each logo with his tongue and leaves a string behind. */
+.cx-band { background: var(--deep); color: #fff; }
+.cx-band .label { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff !important; box-shadow: none; }
+.cx-band .label::before { background: #7cc3e6; }
+.cx-head { text-align: center; } .cx-head h2 { color: #fff; margin-left: auto; margin-right: auto; }
+.cx { position: relative; display: grid; grid-template-columns: 1fr 210px 1fr; align-items: center; gap: 10px; margin-top: 26px; isolation: isolate; }
+.cx-panel { background: var(--deep); color: #fff; border-radius: 22px; padding: 30px 30px 26px; margin-top: 40px; box-shadow: 0 30px 60px -34px rgba(18,56,79,.8); }
+.cx-panel .cx { margin-top: 8px; } .cx-panel h3 { color: #fff; text-align: center; font-size: 23px; margin: 0; }
+.cx ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 26px; position: relative; z-index: 2; }
+.cx li { width: 100px; text-align: center; font-size: 15.5px; font-weight: 600; line-height: 1.25; color: #fff; }
+.cx-tile { display: grid; place-items: center; width: 92px; height: 92px; margin: 0 auto 9px; border-radius: 24px; background: #fff; box-shadow: 0 14px 26px -14px rgba(0,0,0,.6); }
+.cx-tile img { width: 50px; height: 50px; object-fit: contain; display: block; }
+.cx li b { font-weight: 600; } .cx li b, .cx li small { background: var(--deep); border-radius: 6px; }
+.cx li small { display: block; font-size: 13.5px; font-weight: 500; color: #b9d3e2; margin-top: 2px; }
+.cx-on .cx-tile { box-shadow: 0 0 0 4px #35c08a, 0 14px 26px -14px rgba(0,0,0,.6); } .cx-soon.cx-on .cx-tile { box-shadow: 0 0 0 4px #7cc3e6, 0 14px 26px -14px rgba(0,0,0,.6); }
+.cx-hit .cx-tile { animation: cxhit .32s ease-out; } @keyframes cxhit { 40% { transform: scale(1.13); } }
+.cx-leo { appearance: none; border: 0; background: none; padding: 0; margin: 0 auto; width: 196px; height: 216px; cursor: pointer; position: relative; z-index: 3; display: block; }
+.cx-leo svg { width: 100%; height: 100%; display: block; transform-origin: 50% 46%; transition: transform .2s cubic-bezier(.3,1.3,.5,1); filter: drop-shadow(0 14px 16px rgba(0,0,0,.45)); }
+.cx-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.cx-str { fill: none; stroke: #7cc3e6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .1 9; opacity: .95; } .cx-str.soon { opacity: .5; }
+.cx-top { z-index: 4; } .cx-tongue { fill: none; stroke: #ff5c7c; stroke-width: 9; stroke-linecap: round; } .cx-tip { fill: #ff5c7c; }
+.cx-dot { fill: #fff; }
+.cx-note { text-align: center; font-size: 14px; color: #b9d3e2; margin: 22px 0 0; }
+.op-top { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; } .op-top .vid { margin-top: 0; }
+@media (min-width: 981px) { .cx-four ul { max-width: 300px; gap: 22px 56px; justify-self: center; } .cx-four .cx-tile { width: 104px; height: 104px; border-radius: 26px; } .cx-four .cx-tile img { width: 58px; height: 58px; } .cx-four li { width: 116px; } .cx-four { max-width: 940px; margin-left: auto; margin-right: auto; } }
+@media (max-width: 980px) {
+  .cx-panel .cx li { width: 92px; }
+  .op-top { grid-template-columns: 1fr; gap: 24px; }
+  .cx { grid-template-columns: 1fr; gap: 20px; } .cx-leo { width: 118px; height: 130px; }
+  .cx ul { gap: 16px 12px; } .cx li { width: 74px; font-size: 14px; } .cx li b { font-weight: 600; } .cx li b, .cx li small { background: var(--deep); border-radius: 6px; }
+.cx li small { font-size: 12.5px; }
+  .cx-tile { width: 68px; height: 68px; border-radius: 18px; margin-bottom: 7px; } .cx-tile img { width: 38px; height: 38px; }
+  .cx-panel { padding: 24px 12px 20px; border-radius: 18px; } .cx-tongue { stroke-width: 7; }
+}
+@media (prefers-reduced-motion: reduce) { .cx-leo svg { transition: none; } .cx-hit .cx-tile { animation: none; } }
