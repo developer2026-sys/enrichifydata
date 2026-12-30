@@ -7,9 +7,9 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j || !j.signup) return;
-      document.querySelectorAll('a[href="/waitlist"]:not([data-keep])').forEach(function (a) {
+      document.querySelectorAll('a[href="/interview"]:not([data-keep])').forEach(function (a) {
         a.href = SIGNUP;
-        if (/waitlist|early access|beta seat/i.test(a.textContent)) a.textContent = 'Start your free trial';
+        if (/waitlist|early access|beta seat|interview/i.test(a.textContent)) a.textContent = 'Start your free trial';
       });
       var w = document.getElementById('launch-open');
       if (w) w.hidden = false;

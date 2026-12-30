@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/waitlist",
+      "destination": "/interview",
+      "permanent": false
+    },
+    {
       "source": "/leo",
       "destination": "/leo/",
       "permanent": false
@@ -25,7 +30,7 @@
     },
     {
       "source": "/interview",
-      "destination": "/interview-request.html"
+      "destination": "/apply.html"
     },
     {
       "source": "/churches",
@@ -46,10 +51,6 @@
     {
       "source": "/legal/:doc",
       "destination": "/legal/:doc.html"
-    },
-    {
-      "source": "/waitlist",
-      "destination": "/waitlist.html"
     },
     {
       "source": "/operations",
